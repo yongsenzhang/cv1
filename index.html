@@ -23,6 +23,7 @@
     </div>
   </section>
   <div class="noise" aria-hidden="true"></div>
+  <div class="ambient-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <main class="player-shell">
     <header class="topbar">
       <a class="brand" href="#top" aria-label="回到首页"><span class="brand-mark" id="brandMark"></span><span>CV / 01</span></a>
@@ -57,8 +58,8 @@
       <div class="track-meta"><span class="live-indicator">● LIVE</span><span id="trackNumber"></span></div>
       <div class="track-title"><strong id="trackTitle"></strong><span id="trackSubtitle"></span></div>
       <div class="visualizer" id="visualizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="time"><span id="currentTime">00:00</span><span id="totalTime">01:12</span></div>
-      <input class="progress" id="progress" type="range" min="0" max="72" value="0" aria-label="播放进度">
+      <div class="time"><span id="currentTime">00:00</span><span id="totalTime">01:28</span></div>
+      <input class="progress" id="progress" type="range" min="0" max="88" value="0" aria-label="播放进度">
     </section>
 
     <nav class="tracklist" id="tracklist" aria-label="简历章节"></nav>
@@ -72,6 +73,12 @@
 
     <footer class="footer"><span id="footerCopyright"></span><span>TURN UP THE VOLUME <span class="volume-bars">▮ ▮ ▮</span></span><span>SCROLL TO EXPLORE ↓</span></footer>
   </main>
+  <div class="portfolio-lightbox" id="portfolioLightbox" aria-hidden="true" role="dialog" aria-label="作品集阅览器">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭作品集阅览器">×</button>
+    <button class="lightbox-control lightbox-prev" id="lightboxPrev" type="button" aria-label="上一页">←</button>
+    <figure class="lightbox-figure"><img id="lightboxImage" src="" alt=""><figcaption><span id="lightboxIndex"></span><span>PORTFOLIO ARCHIVE / VIEW</span></figcaption></figure>
+    <button class="lightbox-control lightbox-next" id="lightboxNext" type="button" aria-label="下一页">→</button>
+  </div>
   <script type="module" src="script.js"></script>
 </body>
 </html>
