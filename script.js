@@ -4,6 +4,8 @@ import { renderProfile, renderTracklist, renderTrackContent } from './render.js'
 const { profile, tracks } = resumeContent;
 const tracklist = document.querySelector('#tracklist');
 const panelContent = document.querySelector('#panelContent');
+const entryScreen = document.querySelector('#entryScreen');
+const entryPlanet = document.querySelector('#entryPlanet');
 
 renderProfile(profile);
 renderTracklist(tracks, tracklist);
@@ -29,3 +31,13 @@ tracklist.addEventListener('click', event => { const button = event.target.close
 progress.addEventListener('input', () => { elapsed = Number(progress.value); paintProgress(); });
 document.addEventListener('keydown', event => { if (event.code === 'Space' && event.target.tagName !== 'INPUT') { event.preventDefault(); setPlaying(!isPlaying); } if (event.code === 'ArrowRight') loadTrack((activeTrack + 1) % tracks.length, isPlaying); if (event.code === 'ArrowLeft') loadTrack((activeTrack - 1 + tracks.length) % tracks.length, isPlaying); });
 loadTrack(0);
+
+entryPlanet.addEventListener('click', () => {
+	entryScreen.classList.add('departing');
+	document.body.classList.add('site-entered');
+	window.setTimeout(() => entryScreen.remove(), 1200);
+});
+
+document.addEventListener('keydown', event => {
+	if (event.code === 'Enter' && document.body.contains(entryScreen)) entryPlanet.click();
+});
