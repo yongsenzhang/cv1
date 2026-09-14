@@ -25,7 +25,7 @@ export function renderTrackContent(track, profile) {
     return `<p class="quote">${track.quote}</p><div class="fact-grid">${track.facts.map(([label, value]) => `<div><span>${label}</span><strong>${value}</strong></div>`).join('')}</div>`;
   }
   if (track.kind === 'contact') {
-    return `<div class="contact-panel"><p class="quote">${track.quote}</p><div class="contact-details"><a href="mailto:${profile.email}">${profile.email} ↗</a><span>${profile.phone}</span>${profile.address ? `<span>${profile.address}</span>` : ''}</div></div>`;
+    return `<div class="contact-panel"><p class="quote">${track.quote}</p><div class="contact-details"><a href="mailto:${profile.email}">${profile.email} ↗</a><span>${profile.phone}</span>${profile.secondaryPhone ? `<span>${profile.secondaryPhone}</span>` : ''}${profile.address ? `<span>${profile.address}</span>` : ''}</div></div>`;
   }
   if (track.kind === 'skills') {
     return `<div class="skill-list">${track.skills.map(([label, value]) => `<div class="skill-row"><span>${label}</span><strong>${value}</strong></div>`).join('')}</div>`;

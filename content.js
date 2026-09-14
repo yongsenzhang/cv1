@@ -8,6 +8,7 @@ export const resumeContent = {
     tagline: '艺术、设计与科技之间的实践者。',
     email: 'yongsenzhanguk@outlook.com',
     phone: '86-15914113083',
+    secondaryPhone: '852-84910631',
     address: '',
     eyebrow: 'A PERSONAL RECORD / 张咏森的个人档案',
     status: 'AVAILABLE FOR A GOOD PROJECT',
