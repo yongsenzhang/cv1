@@ -10,6 +10,7 @@ const entryPlanet = document.querySelector('#entryPlanet');
 const lightbox = document.querySelector('#portfolioLightbox');
 const lightboxImage = document.querySelector('#lightboxImage');
 const lightboxIndex = document.querySelector('#lightboxIndex');
+const lightboxDownload = document.querySelector('#lightboxDownload');
 const lightboxClose = document.querySelector('#lightboxClose');
 const lightboxPrev = document.querySelector('#lightboxPrev');
 const lightboxNext = document.querySelector('#lightboxNext');
@@ -124,7 +125,28 @@ function updateFilmFrame() {
 			copy.setAttribute('aria-hidden', String(index !== frame));
 		});
 	}
-	stage.style.setProperty('--scrub-progress', String(progress * frameCount - frame));
+	stage.style.setProperty('--scrub-progress', String(progress));
+	stage.style.setProperty('--scene-scale', String(1.02 + progress * 0.06));
+
+	stage.querySelectorAll('[data-project-frame]').forEach((projectFrame, index) => {
+		const inactive = index !== frame;
+		projectFrame.setAttribute('aria-hidden', String(inactive));
+		projectFrame.toggleAttribute('inert', inactive);
+	});
+
+	if (stage.classList.contains('film-stage--research')) {
+		const planetIndex = progress * 5;
+		stage.querySelectorAll('[data-orbit-planet]').forEach(planet => {
+			const index = Number(planet.dataset.orbitPosition);
+			const distance = index - planetIndex;
+			const x = 720 + distance * 390;
+			const y = 328 + distance * distance * 58 + Math.sin(index * 0.9 + progress * Math.PI) * 16;
+			const scale = Math.max(0.28, (1.08 - Math.abs(distance) * 0.24) * Number(planet.dataset.orbitScale));
+			const rotation = Number(planet.dataset.orbitAngle) + index * 19 - progress * 180;
+			planet.setAttribute('transform', `translate(${x} ${y}) rotate(${rotation}) scale(${scale})`);
+			planet.querySelector('[data-orbit-label]')?.setAttribute('transform', `rotate(${-rotation} 0 190)`);
+		});
+	}
 }
 function queueFilmFrame() {
 	if (!filmFrameRequest) filmFrameRequest = window.requestAnimationFrame(updateFilmFrame);
@@ -137,16 +159,20 @@ function scrollToChapterStart() {
 	root.style.scrollBehavior = previousBehavior;
 	queueFilmFrame();
 }
-function loadTrack(index, shouldPlay = false) { activeTrack = index; elapsed = 0; const track = tracks[index]; document.querySelector('#trackNumber').textContent = `TRACK ${String(index + 1).padStart(2, '0')} / ${String(tracks.length).padStart(2, '0')}`; document.querySelector('#trackTitle').textContent = track.title; document.querySelector('#trackSubtitle').textContent = track.subtitle; document.querySelector('#panelCode').textContent = track.code; document.querySelector('#panelType').textContent = track.type; contentPanel.classList.toggle('is-film-chapter', index < 6); panelContent.classList.remove('is-switching'); void panelContent.offsetWidth; panelContent.innerHTML = renderTrackContent(track, profile, index); panelContent.classList.add('is-switching'); watchChapterReveals(); queueFilmFrame(); document.querySelectorAll('.track').forEach((button, i) => button.classList.toggle('active', i === index)); paintProgress(); if (shouldPlay) playTrackCue(index); setPlaying(shouldPlay); }
+function loadTrack(index, shouldPlay = false) { activeTrack = index; elapsed = 0; const track = tracks[index]; document.querySelector('#trackNumber').textContent = `TRACK ${String(index + 1).padStart(2, '0')} / ${String(tracks.length).padStart(2, '0')}`; document.querySelector('#trackTitle').textContent = track.title; document.querySelector('#trackSubtitle').textContent = track.subtitle; document.querySelector('#panelCode').textContent = track.code; document.querySelector('#panelType').textContent = track.type; contentPanel.classList.toggle('is-film-chapter', index < 7); panelContent.classList.remove('is-switching'); void panelContent.offsetWidth; panelContent.innerHTML = renderTrackContent(track, profile, index); panelContent.classList.add('is-switching'); watchChapterReveals(); queueFilmFrame(); document.querySelectorAll('.track').forEach((button, i) => button.classList.toggle('active', i === index)); paintProgress(); if (shouldPlay) playTrackCue(index); setPlaying(shouldPlay); }
 let lightboxImageIndex = 0;
+let lightboxOpener = null;
 function showPortfolioImage(index) {
 	lightboxImageIndex = (index + 20) % 20;
-	lightboxImage.src = `assets/portfolio/portfolio-${String(lightboxImageIndex + 1).padStart(2, '0')}.png`;
+	const filename = `portfolio-${String(lightboxImageIndex + 1).padStart(2, '0')}`;
+	lightboxImage.src = `assets/portfolio/previews/${filename}.jpg`;
 	lightboxImage.alt = `作品集第 ${lightboxImageIndex + 1} 页`;
 	lightboxIndex.textContent = `${String(lightboxImageIndex + 1).padStart(2, '0')} / 20`;
+	lightboxDownload.href = `assets/portfolio/${filename}.png`;
+	lightboxDownload.download = `${filename}.png`;
 }
-function openPortfolioImage(index) { showPortfolioImage(index); lightbox.classList.add('open'); lightbox.setAttribute('aria-hidden', 'false'); document.body.classList.add('lightbox-open'); lightboxClose.focus(); }
-function closePortfolioImage() { lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden', 'true'); document.body.classList.remove('lightbox-open'); }
+function openPortfolioImage(index, opener) { lightboxOpener = opener; showPortfolioImage(index); lightbox.removeAttribute('inert'); lightbox.classList.add('open'); lightbox.setAttribute('aria-hidden', 'false'); document.body.classList.add('lightbox-open'); lightboxClose.focus(); }
+function closePortfolioImage() { if (lightboxOpener?.isConnected) lightboxOpener.focus(); else tracklist.querySelector('.track.active')?.focus(); lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden', 'true'); lightbox.setAttribute('inert', ''); document.body.classList.remove('lightbox-open'); lightboxOpener = null; }
 playMain.addEventListener('click', () => setPlaying(!isPlaying));
 tracklist.addEventListener('click', event => { const button = event.target.closest('.track'); if (button) { loadTrack(Number(button.dataset.track), true); scrollToChapterStart(); } });
 window.addEventListener('scroll', queueFilmFrame, { passive: true });
@@ -158,13 +184,13 @@ panelContent.addEventListener('pointermove', event => {
 	stage.style.setProperty('--pointer-x', `${((event.clientX - bounds.left) / bounds.width) * 100}%`);
 	stage.style.setProperty('--pointer-y', `${((event.clientY - bounds.top) / bounds.height) * 100}%`);
 });
-panelContent.addEventListener('click', event => { const button = event.target.closest('.portfolio-thumb'); if (button) openPortfolioImage(Number(button.dataset.image)); });
+panelContent.addEventListener('click', event => { const button = event.target.closest('.portfolio-thumb'); if (button) openPortfolioImage(Number(button.dataset.image), button); });
 lightboxClose.addEventListener('click', closePortfolioImage);
 lightboxPrev.addEventListener('click', () => showPortfolioImage(lightboxImageIndex - 1));
 lightboxNext.addEventListener('click', () => showPortfolioImage(lightboxImageIndex + 1));
 lightbox.addEventListener('click', event => { if (event.target === lightbox) closePortfolioImage(); });
 progress.addEventListener('input', () => { elapsed = Number(progress.value); paintProgress(); });
-document.addEventListener('keydown', event => { if (event.code === 'Space' && event.target.tagName !== 'INPUT') { event.preventDefault(); setPlaying(!isPlaying); } if (event.code === 'ArrowRight') loadTrack((activeTrack + 1) % tracks.length, isPlaying); if (event.code === 'ArrowLeft') loadTrack((activeTrack - 1 + tracks.length) % tracks.length, isPlaying); });
+document.addEventListener('keydown', event => { if (lightbox.classList.contains('open')) return; if (event.code === 'Space' && event.target.tagName !== 'INPUT') { event.preventDefault(); setPlaying(!isPlaying); } if (event.code === 'ArrowRight') loadTrack((activeTrack + 1) % tracks.length, isPlaying); if (event.code === 'ArrowLeft') loadTrack((activeTrack - 1 + tracks.length) % tracks.length, isPlaying); });
 document.addEventListener('keydown', event => { if (!lightbox.classList.contains('open')) return; if (event.code === 'Escape') closePortfolioImage(); if (event.code === 'ArrowLeft') showPortfolioImage(lightboxImageIndex - 1); if (event.code === 'ArrowRight') showPortfolioImage(lightboxImageIndex + 1); });
 loadTrack(0);
 
