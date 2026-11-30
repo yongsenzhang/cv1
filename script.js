@@ -3,6 +3,7 @@ import { renderProfile, renderTracklist, renderTrackContent } from './render.js'
 
 const { profile, tracks } = resumeContent;
 const tracklist = document.querySelector('#tracklist');
+const contentPanel = document.querySelector('#contentPanel');
 const panelContent = document.querySelector('#panelContent');
 const entryScreen = document.querySelector('#entryScreen');
 const entryPlanet = document.querySelector('#entryPlanet');
@@ -30,6 +31,8 @@ let timer;
 let audioContext;
 let cueNodes = [];
 let cueTrack = -1;
+let chapterObserver;
+let filmFrameRequest = 0;
 
 const musicThemes = [
 	{ root: 60, intro: [[0, 4, 7, 12], [7, 11, 14, 19], [12, 16, 19, 24], [7, 4, 2, 0]], motif: [[0, 2, 4, 7], [9, 7, 5, 4], [2, 4, 7, 9], [12, 11, 9, 7]], outro: [[7, 5, 4, 2], [0, 4, 7, 5], [4, 2, 0, -5], [0, 7, 4, 0]] },
@@ -87,7 +90,54 @@ function playTrackCue(index) {
 	}
 }
 function setPlaying(nextState) { isPlaying = nextState; disc.classList.toggle('playing', isPlaying); tonearm.classList.toggle('playing', isPlaying); visualizer.classList.toggle('active', isPlaying); playMain.querySelector('.play-icon').textContent = isPlaying ? 'Ⅱ' : '▶'; playMain.querySelector('span:last-child').textContent = isPlaying ? 'PAUSE INTRO' : 'PLAY INTRO'; paintStatus(); if (isPlaying) { if (cueTrack !== activeTrack) playTrackCue(activeTrack); clearInterval(timer); timer = setInterval(() => { elapsed += 1; if (elapsed >= tracks[activeTrack].duration) { elapsed = 0; stopCue(); setPlaying(false); } paintProgress(); paintStatus(); }, 1000); } else { clearInterval(timer); stopCue(); } }
-function loadTrack(index, shouldPlay = false) { activeTrack = index; elapsed = 0; const track = tracks[index]; document.querySelector('#trackNumber').textContent = `TRACK ${String(index + 1).padStart(2, '0')} / ${String(tracks.length).padStart(2, '0')}`; document.querySelector('#trackTitle').textContent = track.title; document.querySelector('#trackSubtitle').textContent = track.subtitle; document.querySelector('#panelCode').textContent = track.code; document.querySelector('#panelType').textContent = track.type; panelContent.classList.remove('is-switching'); void panelContent.offsetWidth; panelContent.innerHTML = renderTrackContent(track, profile); panelContent.classList.add('is-switching'); document.querySelectorAll('.track').forEach((button, i) => button.classList.toggle('active', i === index)); paintProgress(); if (shouldPlay) playTrackCue(index); setPlaying(shouldPlay); }
+function watchChapterReveals() {
+	chapterObserver?.disconnect();
+	const revealItems = panelContent.querySelectorAll('[data-reveal]');
+	if (!('IntersectionObserver' in window)) {
+		revealItems.forEach(item => item.classList.add('is-visible'));
+		return;
+	}
+	chapterObserver = new IntersectionObserver(entries => {
+		entries.forEach(entry => {
+			if (entry.isIntersecting) {
+				entry.target.classList.add('is-visible');
+				chapterObserver.unobserve(entry.target);
+			}
+		});
+	}, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+	revealItems.forEach(item => chapterObserver.observe(item));
+}
+function updateFilmFrame() {
+	filmFrameRequest = 0;
+	const section = panelContent.querySelector('[data-film-section]');
+	if (!section) return;
+	const stage = section.querySelector('.film-stage');
+	const scrollRange = section.offsetHeight - window.innerHeight;
+	const progress = scrollRange > 0
+		? Math.min(0.9999, Math.max(0, -section.getBoundingClientRect().top / scrollRange))
+		: 0;
+	const frameCount = Number(section.dataset.frameCount);
+	const frame = Math.min(frameCount - 1, Math.floor(progress * frameCount));
+	if (stage.dataset.frame !== String(frame)) {
+		stage.dataset.frame = String(frame);
+		stage.querySelectorAll('[data-copy-frame]').forEach((copy, index) => {
+			copy.setAttribute('aria-hidden', String(index !== frame));
+		});
+	}
+	stage.style.setProperty('--scrub-progress', String(progress * frameCount - frame));
+}
+function queueFilmFrame() {
+	if (!filmFrameRequest) filmFrameRequest = window.requestAnimationFrame(updateFilmFrame);
+}
+function scrollToChapterStart() {
+	const root = document.documentElement;
+	const previousBehavior = root.style.scrollBehavior;
+	root.style.scrollBehavior = 'auto';
+	document.scrollingElement.scrollTop = window.scrollY + contentPanel.getBoundingClientRect().top;
+	root.style.scrollBehavior = previousBehavior;
+	queueFilmFrame();
+}
+function loadTrack(index, shouldPlay = false) { activeTrack = index; elapsed = 0; const track = tracks[index]; document.querySelector('#trackNumber').textContent = `TRACK ${String(index + 1).padStart(2, '0')} / ${String(tracks.length).padStart(2, '0')}`; document.querySelector('#trackTitle').textContent = track.title; document.querySelector('#trackSubtitle').textContent = track.subtitle; document.querySelector('#panelCode').textContent = track.code; document.querySelector('#panelType').textContent = track.type; contentPanel.classList.toggle('is-film-chapter', index < 6); panelContent.classList.remove('is-switching'); void panelContent.offsetWidth; panelContent.innerHTML = renderTrackContent(track, profile, index); panelContent.classList.add('is-switching'); watchChapterReveals(); queueFilmFrame(); document.querySelectorAll('.track').forEach((button, i) => button.classList.toggle('active', i === index)); paintProgress(); if (shouldPlay) playTrackCue(index); setPlaying(shouldPlay); }
 let lightboxImageIndex = 0;
 function showPortfolioImage(index) {
 	lightboxImageIndex = (index + 20) % 20;
@@ -98,7 +148,16 @@ function showPortfolioImage(index) {
 function openPortfolioImage(index) { showPortfolioImage(index); lightbox.classList.add('open'); lightbox.setAttribute('aria-hidden', 'false'); document.body.classList.add('lightbox-open'); lightboxClose.focus(); }
 function closePortfolioImage() { lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden', 'true'); document.body.classList.remove('lightbox-open'); }
 playMain.addEventListener('click', () => setPlaying(!isPlaying));
-tracklist.addEventListener('click', event => { const button = event.target.closest('.track'); if (button) loadTrack(Number(button.dataset.track), true); });
+tracklist.addEventListener('click', event => { const button = event.target.closest('.track'); if (button) { loadTrack(Number(button.dataset.track), true); scrollToChapterStart(); } });
+window.addEventListener('scroll', queueFilmFrame, { passive: true });
+window.addEventListener('resize', queueFilmFrame);
+panelContent.addEventListener('pointermove', event => {
+	const stage = event.target.closest('.film-stage');
+	if (!stage) return;
+	const bounds = stage.getBoundingClientRect();
+	stage.style.setProperty('--pointer-x', `${((event.clientX - bounds.left) / bounds.width) * 100}%`);
+	stage.style.setProperty('--pointer-y', `${((event.clientY - bounds.top) / bounds.height) * 100}%`);
+});
 panelContent.addEventListener('click', event => { const button = event.target.closest('.portfolio-thumb'); if (button) openPortfolioImage(Number(button.dataset.image)); });
 lightboxClose.addEventListener('click', closePortfolioImage);
 lightboxPrev.addEventListener('click', () => showPortfolioImage(lightboxImageIndex - 1));
