@@ -8,7 +8,7 @@ export function renderProfile(profile) {
   document.querySelector('#profileRole').textContent = profile.role;
   document.querySelector('#profileTagline').textContent = profile.tagline;
   document.querySelector('#talkLink').href = `mailto:${profile.email}`;
-  document.querySelector('#disc .disc-label span').textContent = 'Z';
+  document.querySelector('#disc .disc-label span').textContent = '';
   document.querySelector('#footerCopyright').textContent = profile.footer;
 }
 
@@ -51,7 +51,19 @@ function renderEntries(track, variant) {
 }
 
 function renderPortfolioGallery(projects) {
-  return `<div class="portfolio-gallery">${projects.map((project, index) => `<button class="portfolio-thumb" type="button" data-image="${project.finalPage - 1}" aria-label="打开 ${project.title} 的高清作品"><img src="assets/portfolio/previews/portfolio-${String(project.finalPage).padStart(2, '0')}.jpg" alt="${project.title} — ${project.detail}" loading="lazy" decoding="async"><span>${String(index + 1).padStart(2, '0')} / OPEN</span></button>`).join('')}</div>`;
+  return `<div class="portfolio-gallery">${projects.map((project, index) => `
+    <article class="portfolio-project" data-reveal style="--entry-index:${index}">
+      <div class="portfolio-project-copy">
+        <span class="portfolio-project-index">PROJECT ${String(index + 1).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')}</span>
+        <h3>${project.title}</h3>
+        <p>${project.detail}</p>
+        <span class="portfolio-project-cue">SCROLL TO CONTINUE <b>↓</b></span>
+      </div>
+      <button class="portfolio-thumb" type="button" data-image="${project.finalPage - 1}" aria-label="打开 ${project.title} 的高清作品">
+        <img src="assets/portfolio/previews/portfolio-${String(project.finalPage).padStart(2, '0')}.jpg" alt="${project.title} — ${project.detail}" loading="lazy" decoding="async">
+        <span>OPEN / HIGH-RES ↗</span>
+      </button>
+    </article>`).join('')}</div>`;
 }
 
 function renderFilmArtwork(kind) {
@@ -108,11 +120,11 @@ function renderFilmArtwork(kind) {
       <g class="film-frame film-frame--3"><rect width="1440" height="900" fill="#07111e"/><ellipse cx="720" cy="420" rx="820" ry="480" fill="url(#portfolioGlow)"/><ellipse cx="720" cy="440" rx="520" ry="290" fill="none" stroke="#8ecde3" stroke-opacity=".3" stroke-width="2"/><ellipse cx="720" cy="440" rx="610" ry="340" fill="none" stroke="#dab987" stroke-opacity=".2" stroke-width="1"/></g>
       <g class="film-frame film-frame--4"><rect width="1440" height="900" fill="#07111e"/><ellipse cx="720" cy="420" rx="820" ry="480" fill="url(#portfolioGlow)"/><ellipse cx="720" cy="440" rx="520" ry="290" fill="none" stroke="#dab987" stroke-opacity=".3" stroke-width="2"/><ellipse cx="720" cy="440" rx="610" ry="340" fill="none" stroke="#8ecde3" stroke-opacity=".2" stroke-width="1"/></g>
       <g class="film-frame film-frame--5"><rect width="1440" height="900" fill="#07111e"/><ellipse cx="720" cy="420" rx="820" ry="480" fill="url(#portfolioGlow)"/><ellipse cx="720" cy="440" rx="520" ry="290" fill="none" stroke="#8ecde3" stroke-opacity=".3" stroke-width="2"/><ellipse cx="720" cy="440" rx="610" ry="340" fill="none" stroke="#dab987" stroke-opacity=".2" stroke-width="1"/></g>`,
-    skills: `<defs><radialGradient id="skillsCore"><stop stop-color="#ffff96"/><stop offset=".3" stop-color="#ff804e"/><stop offset="1" stop-color="#2b328c" stop-opacity="0"/></radialGradient></defs>
+    skills: `<defs><radialGradient id="skillsCore"><stop stop-color="#ffff96"/><stop offset=".3" stop-color="#ff804e"/><stop offset="1" stop-color="#2b328c" stop-opacity="0"/></radialGradient><radialGradient id="skillsBackdrop" cx=".53" cy=".38" r=".85"><stop stop-color="#18345d"/><stop offset=".56" stop-color="#0d1e39"/><stop offset="1" stop-color="#071421"/></radialGradient></defs>
       <g class="film-frame film-frame--0"><rect width="1440" height="900" fill="#1e0d0c"/><circle cx="720" cy="420" r="300" fill="none" stroke="#2b328c" stroke-width="90"/><g fill="#116dff"><path d="m250 180 35 90 95 5-75 58 26 93-81-53-81 53 26-93-75-58 95-5Z"/><path d="m1100 260 25 65 70 4-55 43 19 68-59-39-59 39 19-68-55-43 70-4Z"/></g></g>
       <g class="film-frame film-frame--1"><rect width="1440" height="900" fill="#2b328c"/><circle cx="720" cy="420" r="390" fill="url(#skillsCore)"/><g fill="#ffff96" opacity=".8"><circle cx="280" cy="250" r="8"/><circle cx="1150" cy="200" r="8"/><circle cx="390" cy="650" r="8"/><circle cx="1080" cy="690" r="8"/></g><path d="M0 720Q360 620 720 720T1440 720" fill="none" stroke="#116dff" stroke-width="12"/></g>
       <g class="film-frame film-frame--2"><rect width="1440" height="900" fill="#091a2b"/><circle cx="720" cy="430" r="410" fill="url(#skillsCore)"/><g fill="none" stroke="#6ea9ca" stroke-opacity=".62"><ellipse cx="720" cy="438" rx="470" ry="260" transform="rotate(-18 720 438)" stroke-width="3"/><ellipse cx="720" cy="438" rx="354" ry="191" transform="rotate(16 720 438)" stroke-width="2"/></g><path d="M0 690q360-112 720 0t720 0" fill="none" stroke="#5ca5cf" stroke-opacity=".48" stroke-width="3"/><g fill="none" stroke="#f1c47b" stroke-width="12" stroke-linecap="round"><path d="M489 501q63-96 128 0t128 0 128 0 128 0"/><path d="M508 547q65-83 130 0t130 0 130 0 90-8"/></g><circle cx="720" cy="443" r="62" fill="#b6e4ef" fill-opacity=".7" stroke="#fff0c3" stroke-width="3"/></g>
-      <g class="film-frame film-frame--3"><rect width="1440" height="900" fill="#071421"/><circle cx="720" cy="410" r="462" fill="url(#skillsCore)"/><g fill="none" stroke="#90c8df" stroke-opacity=".55"><ellipse cx="720" cy="436" rx="580" ry="286" transform="rotate(-14 720 436)" stroke-width="2"/><ellipse cx="720" cy="436" rx="456" ry="212" transform="rotate(17 720 436)" stroke-width="2"/></g><circle cx="720" cy="425" r="176" fill="#183d59" stroke="#dfc089" stroke-width="4"/><circle cx="720" cy="425" r="138" fill="url(#skillsCore)"/><path d="M720 274v304M569 425h302M613 318l214 214m0-214L613 532" stroke="#f2d293" stroke-opacity=".72" stroke-width="3"/><g fill="#fff0c4" stroke="#87c6df" stroke-width="2"><circle cx="720" cy="177" r="18"/><circle cx="1018" cy="425" r="15"/><circle cx="720" cy="681" r="18"/><circle cx="422" cy="425" r="15"/></g></g>`,
+      <g class="film-frame film-frame--3"><rect width="1440" height="900" fill="#071421"/><circle cx="720" cy="410" r="462" fill="url(#skillsCore)"/><g fill="none" stroke="#90c8df" stroke-opacity=".55"><ellipse cx="720" cy="436" rx="580" ry="286" transform="rotate(-14 720 436)" stroke-width="2"/><ellipse cx="720" cy="436" rx="456" ry="212" transform="rotate(17 720 436)" stroke-width="2"/></g><circle cx="720" cy="425" r="176" fill="#183d59" stroke="#dfc089" stroke-width="4"/><circle cx="720" cy="425" r="138" fill="url(#skillsCore)"/><path d="M720 274v304M569 425h302M613 318l214 214m0-214L613 532" stroke="#f2d293" stroke-opacity=".72" stroke-width="3"/></g>`,
     contact: `<defs><radialGradient id="contactGlow"><stop stop-color="#f3d9a0" stop-opacity=".78"/><stop offset=".32" stop-color="#548db2" stop-opacity=".28"/><stop offset="1" stop-color="#071421" stop-opacity="0"/></radialGradient></defs>
       <g class="film-frame film-frame--0"><rect width="1440" height="900" fill="#071421"/><ellipse cx="720" cy="450" rx="610" ry="350" fill="url(#contactGlow)"/><g fill="none" stroke="#83bdd8" stroke-opacity=".58"><ellipse cx="720" cy="470" rx="520" ry="230" transform="rotate(-12 720 470)" stroke-width="2"/><ellipse cx="720" cy="470" rx="420" ry="180" transform="rotate(14 720 470)" stroke-width="1"/></g><path d="M0 462h260l74-85 96 172 102-118 79 52h220l78-80 104 138 85-79h342" fill="none" stroke="#d9e8ed" stroke-opacity=".72" stroke-width="4"/><circle cx="720" cy="458" r="11" fill="#f5d992"/></g>
       <g class="film-frame film-frame--1"><rect width="1440" height="900" fill="#071421"/><ellipse cx="720" cy="430" rx="770" ry="470" fill="url(#contactGlow)"/><circle cx="720" cy="430" r="260" fill="none" stroke="#b0d8e5" stroke-opacity=".35" stroke-width="2"/><circle cx="720" cy="430" r="205" fill="none" stroke="#e7d09c" stroke-opacity=".64" stroke-width="3"/><path d="M520 414q200-165 400 0v226q-200-157-400 0Z" fill="#183b55" stroke="#d9e8ed" stroke-opacity=".76" stroke-width="4"/><path d="M520 414 720 582l200-168M720 582v198" fill="none" stroke="#f0d9a6" stroke-width="4"/><circle cx="720" cy="430" r="17" fill="#fff5d4"/><g fill="#d7f1f8" opacity=".78"><circle cx="300" cy="270" r="3"/><circle cx="1110" cy="230" r="2"/><circle cx="1040" cy="677" r="3"/><circle cx="392" cy="686" r="2"/></g></g>`
@@ -136,99 +148,112 @@ function renderFilmArtwork(kind) {
     <g class="film-frame film-frame--1"><rect width="1440" height="900" fill="url(#educationSky)"/><circle cx="1134" cy="206" r="88" fill="#fff0b7" opacity=".72"/><path d="M0 733Q360 604 720 721t720 0V900H0Z" fill="#55414e"/><ellipse cx="720" cy="705" rx="472" ry="60" fill="#2b2330" opacity=".6" filter="url(#educationShadow)"/><path d="M720 650Q541 526 351 454L378 671Q549 650 720 756Z" fill="url(#educationPage)" stroke="#fff4d2" stroke-width="5"/><path d="M720 650Q899 526 1089 454L1062 671Q891 650 720 756Z" fill="url(#educationPage)" stroke="#fff4d2" stroke-width="5"/><path d="M720 650v106" stroke="#41546a" stroke-width="14"/><path d="M720 650Q540 526 351 454m369 196q180-124 369-196" fill="none" stroke="#d8ae5b" stroke-width="5"/><g fill="none" stroke="#9c998b" stroke-opacity=".52" stroke-width="3"><path d="M405 497q137 18 280 116M396 529q136 17 288 117M389 560q145 15 300 119M754 612q145-94 281-115M754 643q152-94 273-116M754 673q147-89 265-113"/></g><path d="M719 649v108" stroke="#b48b48" stroke-width="4"/></g>
     <g class="film-frame film-frame--2"><rect width="1440" height="900" fill="url(#educationSky)"/><circle cx="1134" cy="206" r="88" fill="#fff0b7" opacity=".72"/><path d="M0 744Q347 617 720 733t720 0V900H0Z" fill="#51404d"/><path d="M720 688Q529 537 339 439q20 189 68 247 160-17 313 78Z" fill="url(#educationPage)" stroke="#fff4d2" stroke-width="5"/><path d="M720 688Q911 537 1101 439q-20 189-68 247-160-17-313 78Z" fill="url(#educationPage)" stroke="#fff4d2" stroke-width="5"/><path d="M720 688v72" stroke="#41546a" stroke-width="13"/><path d="M378 467q160 30 330 145m-318-111q154 29 318 140m-311-107q151 27 304 135m344-53q151-95 315-121m-312 156q155-95 305-119" fill="none" stroke="#9b9686" stroke-opacity=".52" stroke-width="3"/><path d="M357 440q176 32 363 164m364-164q-176 33-364 164" fill="none" stroke="url(#educationGold)" stroke-width="6"/><path d="M720 693q-22-17-44 0t-44 0m88 0q25-16 50 0t50 0" fill="none" stroke="#bd9650" stroke-width="3"/></g>
     <g class="film-frame film-frame--3"><rect width="1440" height="900" fill="url(#educationSky)"/><circle cx="1134" cy="206" r="88" fill="#fff0b7" opacity=".68"/><path d="M0 738Q344 611 720 729t720-1V900H0Z" fill="#51404d"/><path d="M720 643Q544 539 370 495q150 6 350 82 204-76 350-82-176 45-350 150Z" fill="url(#educationPage)" stroke="#fff3cd" stroke-width="5"/><path d="M720 644Q538 558 370 538m350 106q184-86 350-106" fill="none" stroke="#c09a55" stroke-width="5"/><path d="M720 644v112" stroke="#41546a" stroke-width="12"/><path d="M422 543q130 9 250 64m-230-36q120 11 230 61m113-24q126-50 230-61m-220 85q110-46 206-54" fill="none" stroke="#9f9989" stroke-opacity=".52" stroke-width="3"/><path d="M720 645v-127" stroke="#d5ac56" stroke-width="6"/><path d="M722 520q16 13 0 30" fill="none" stroke="#b57965" stroke-width="5"/></g>`;
-  const planetPalette = [
-    { pale: '#efe8c6', accent: '#92aa96', label: 'CRYSTAL / FORM', tilt: -18, size: 1.02, rings: true },
-    { pale: '#f1dcc2', accent: '#b09b78', label: 'GUANGFU / STUDY', tilt: 12, size: .96, rings: false }
+  const swimmer = (className, x, y, range, phase, direction, scale, shape) =>
+    `<g class="${className}" data-swim-creature data-swim-x="${x}" data-swim-y="${y}" data-swim-range="${range}" data-swim-phase="${phase}" data-swim-direction="${direction}" data-swim-scale="${scale}">${shape}</g>`;
+  const sharkMarkup = swimmer('research-shark', .34, 560, .13, 1.1, 1, .72, `
+    <path d="M-106 0-152-34-143-3-158 24-108 12Q-61 36-8 22L20 58 45 24Q91 20 132 0 92-23 47-26L20-68-2-27Q-61-37-106 0Z" fill="#466a81" stroke="#b3c9c0" stroke-opacity=".48" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-43 17Q21 27 91 8 57 34-18 25Z" fill="#b9c9b9" fill-opacity=".72"/>
+    <path d="M51-9v21m12-23v24m12-23v22" stroke="#24364b" stroke-opacity=".75" stroke-width="3"/>
+    <rect x="101" y="-8" width="7" height="7" fill="#18253a"/><rect x="103" y="-8" width="2" height="2" fill="#f3d18b"/>`);
+  const mantaMarkup = swimmer('research-manta', .68, 395, .1, 3.2, -1, .78, `
+    <path d="M-108 0Q-60-29-24-17Q-5-61 25-74L20-42 40-20Q75-34 119-13 94 4 69 11 40 17 20 43 7 61-7 42-25 17-57 15-88 13-108 0Z" fill="#577c88" stroke="#b7c8bb" stroke-opacity=".48" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-60 4Q0-18 56 3Q27 14 3 39-12 19-60 4Z" fill="#d2c49a" fill-opacity=".48"/>
+    <path d="M-21-9Q-13 2-17 14m-12-19Q-20 7-25 17M42-11Q58-17 75-15" fill="none" stroke="#263b4c" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="73" cy="-13" r="3" fill="#17243a"/>`);
+  const crystalPalette = [
+    { x: 310, y: 775, scale: .85, base: '#3e5e79', light: '#91abb3', shade: '#293f5d' },
+    { x: 720, y: 790, scale: 1.05, base: '#514765', light: '#b08b9e', shade: '#302f50' },
+    { x: 1120, y: 775, scale: .8, base: '#3d6175', light: '#a1aaa0', shade: '#263c57' }
   ];
-  const planetDefs = `
-    <clipPath id="planetClip0"><circle r="138"/></clipPath>
-    <clipPath id="planetClip1"><circle r="138"/></clipPath>
-    <filter id="planetToneRose" x="-10%" y="-10%" width="120%" height="120%">
-      <feColorMatrix type="matrix" values=".72 0 0 0 .12  0 .82 0 0 .04  0 0 .72 0 .08  0 0 0 1 0"/>
-      <feComponentTransfer><feFuncS type="linear" slope=".88" intercept=".08"/></feComponentTransfer>
-    </filter>
-    <pattern id="planetImage0" patternUnits="userSpaceOnUse" width="276" height="276" x="-138" y="-138">
-      <image href="assets/planets/01-riso-earth.png" x="-12" y="-34" width="300" height="375" preserveAspectRatio="xMidYMid slice"/>
-    </pattern>
-    <pattern id="planetImage1" patternUnits="userSpaceOnUse" width="276" height="276" x="-138" y="-138">
-      <image href="assets/planets/01-riso-earth.png" x="-12" y="-34" width="300" height="375" preserveAspectRatio="xMidYMid slice" filter="url(#planetToneRose)"/>
-    </pattern>
-  `;
-  const planetMarkup = Array.from({ length: 2 }, (_, planetPosition) => {
-    const position = planetPosition;
-    const planet = planetPalette[planetPosition % planetPalette.length];
-    const ring = planet.rings
-      ? `<ellipse rx="184" ry="46" transform="rotate(${planet.tilt})" fill="none" stroke="${planet.pale}" stroke-opacity=".72" stroke-width="3"/><ellipse rx="198" ry="54" transform="rotate(${planet.tilt + 6})" fill="none" stroke="${planet.accent}" stroke-opacity=".34" stroke-width="1.5"/>`
-      : '';
-    return `<g data-orbit-planet="${planetPosition}" data-orbit-position="${position}" data-orbit-angle="${planet.tilt}" data-orbit-scale="${planet.size}" transform="translate(0 420)">
-      <circle r="205" fill="${planet.accent}" opacity=".10" filter="url(#researchAura)"/>
-      ${ring}
-      <circle r="138" fill="url(#planetImage${planetPosition})" stroke="${planet.pale}" stroke-opacity=".92" stroke-width="3"/>
-      <g clip-path="url(#planetClip${planetPosition})">
-        <circle r="138" fill="#fff0c6" opacity=".035" filter="url(#planetGrain)"/>
-      </g>
-      <text data-orbit-label y="188" text-anchor="middle" fill="#f3edcf" font-family="DM Mono, monospace" font-size="11" letter-spacing="2">${planet.label}</text>
-    </g>`;
-  }).join('');
-  artwork.research = `<defs>
-      <linearGradient id="researchSky" x2="0" y2="1">
-        <stop stop-color="#17152f"/>
-        <stop offset=".58" stop-color="#29234a"/>
-        <stop offset="1" stop-color="#11182c"/>
-      </linearGradient>
-      <linearGradient id="researchMilky" x1="0" y1="1" x2="1" y2="0">
-        <stop stop-color="#b9b6dc" stop-opacity=".04"/>
-        <stop offset=".48" stop-color="#e9dfb6" stop-opacity=".10"/>
-        <stop offset="1" stop-color="#86aeb0" stop-opacity=".04"/>
-      </linearGradient>
-      <filter id="researchAura" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="22"/></filter>
-      <filter id="planetGrain" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="2" seed="21" result="noise"/>
-        <feColorMatrix in="noise" type="saturate" values="0" result="mono"/>
-        <feComponentTransfer in="mono" result="soft"><feFuncA type="table" tableValues="0 .12"/></feComponentTransfer>
-        <feBlend in="SourceGraphic" in2="soft" mode="soft-light"/>
-      </filter>
-      ${planetDefs}
-    </defs>
-    <rect width="1440" height="900" fill="url(#researchSky)"/>
-    <ellipse cx="720" cy="450" rx="820" ry="430" fill="url(#researchMilky)"/>
-    <path d="M-520 730Q720 -80 1960 730" fill="none" stroke="#efe8c2" stroke-opacity=".13" stroke-width="2"/>
-    <path d="M-430 700Q720 -10 1870 700" fill="none" stroke="#b2c7b5" stroke-opacity=".10" stroke-width="1.5"/>
-    <g fill="#f2edcf" opacity=".55">
-      <circle cx="145" cy="190" r="2"/><circle cx="313" cy="345" r="2"/>
-      <circle cx="1080" cy="158" r="2"/><circle cx="1282" cy="315" r="2"/>
-      <circle cx="1018" cy="705" r="2"/><circle cx="382" cy="742" r="2"/>
+  const crystalMarkup = crystalPalette.map(crystal => `<g class="research-crystal" transform="translate(${crystal.x} ${crystal.y}) scale(${crystal.scale})" stroke="#c3cdb8" stroke-opacity=".58" stroke-width="2">
+    <path d="M-92 0-69-111-44-154-17-112-4 0Z" fill="${crystal.base}"/>
+    <path d="M-69-111-44-154-42 0-92 0Z" fill="${crystal.light}" fill-opacity=".72"/>
+    <path d="M-17-112-4 0-42 0-44-154Z" fill="${crystal.shade}" fill-opacity=".84"/>
+    <path d="M4 0 26-86 49-126 73-82 85 0Z" fill="${crystal.light}" fill-opacity=".6"/>
+    <path d="M26-86 49-126 48 0 4 0Z" fill="${crystal.base}" fill-opacity=".92"/>
+    <path d="M49-126 73-82 85 0 48 0Z" fill="${crystal.shade}"/>
+    <path d="M81 0 99-59 117-88 136-54 146 0Z" fill="${crystal.base}"/>
+    <path d="M99-59 117-88 117 0 81 0Z" fill="${crystal.light}" fill-opacity=".7"/>
+    <path d="M117-88 136-54 146 0 117 0Z" fill="${crystal.shade}"/>
+  </g>`).join('');
+  const seaweedMarkup = `
+    <g class="research-seaweed" transform="translate(280 900)" fill="#607b79" fill-opacity=".82" stroke="#b1b8a0" stroke-opacity=".46" stroke-width="3">
+      <path d="M0 0Q22-110 7-224T26-390" fill="none" stroke="#84968a" stroke-width="8"/>
+      <path d="M8-114Q-45-148-48-204-8-185 8-144ZM14-226Q60-269 53-325 18-298 12-253ZM5-297Q-28-341-10-383 18-355 18-319Z"/>
+      <path d="M-24 0Q-6-79-39-149T-57-277" fill="none" stroke="#84968a" stroke-width="7"/>
+      <path d="M-34-101Q-83-124-91-173-54-158-34-130ZM-46-206Q-11-241-22-286-52-261-49-221Z"/>
     </g>
-    ${planetMarkup}`;
+    <g class="research-seaweed" transform="translate(1150 900) scale(-.82 .82)" fill="#607b79" fill-opacity=".82" stroke="#b1b8a0" stroke-opacity=".46" stroke-width="3">
+      <path d="M0 0Q22-110 7-224T26-390" fill="none" stroke="#84968a" stroke-width="8"/>
+      <path d="M8-114Q-45-148-48-204-8-185 8-144ZM14-226Q60-269 53-325 18-298 12-253ZM5-297Q-28-341-10-383 18-355 18-319Z"/>
+      <path d="M-24 0Q-6-79-39-149T-57-277" fill="none" stroke="#84968a" stroke-width="7"/>
+      <path d="M-34-101Q-83-124-91-173-54-158-34-130ZM-46-206Q-11-241-22-286-52-261-49-221Z"/>
+    </g>`;
+  artwork.research = `<defs>
+      <linearGradient id="researchOcean" x2="0" y2="1">
+        <stop stop-color="#111a30"/>
+        <stop offset=".52" stop-color="#18324a"/>
+        <stop offset="1" stop-color="#111c30"/>
+      </linearGradient>
+      <radialGradient id="researchWaterGlow">
+        <stop stop-color="#9bbdb0" stop-opacity=".24"/>
+        <stop offset=".48" stop-color="#638e9b" stop-opacity=".14"/>
+        <stop offset="1" stop-color="#18243a" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="researchLightBeam" x2="0" y2="1">
+        <stop stop-color="#d7d4b0" stop-opacity=".12"/>
+        <stop offset="1" stop-color="#a1c5b7" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <rect width="1440" height="900" fill="url(#researchOcean)"/>
+    <ellipse cx="720" cy="270" rx="790" ry="440" fill="url(#researchWaterGlow)"/>
+    <path d="M170 0h150l256 622H400ZM700 0h95l192 510h-88ZM1090 0h120l-78 408h-84Z" fill="url(#researchLightBeam)" opacity=".55"/>
+    <path d="M0 672Q190 625 360 665t360-2 360-3 360 6V900H0Z" fill="#101c30"/>
+    <path d="M0 748Q240 691 464 748t420-4 556-13V900H0Z" fill="#0c1729"/>
+    <path d="M0 672Q190 625 360 665t360-2 360-3 360 6" fill="none" stroke="#a9b5a2" stroke-opacity=".2" stroke-width="2"/>
+    <g fill="none" stroke="#c6d4c2" stroke-opacity=".32" stroke-width="2">
+      <circle cx="172" cy="187" r="5"/><circle cx="382" cy="326" r="3"/>
+      <circle cx="1134" cy="178" r="5"/><circle cx="1282" cy="350" r="3"/>
+      <circle cx="1008" cy="610" r="4"/><circle cx="460" cy="560" r="3"/>
+    </g>
+    ${seaweedMarkup}
+    ${crystalMarkup}
+    ${mantaMarkup}
+    ${sharkMarkup}`;
   artwork.work = `<defs>
       <radialGradient id="flowerGlow"><stop stop-color="#ffd7df" stop-opacity=".74"/><stop offset=".42" stop-color="#c95e88" stop-opacity=".24"/><stop offset="1" stop-color="#171018" stop-opacity="0"/></radialGradient>
       <linearGradient id="flowerPetal" x2=".2" y2="1"><stop stop-color="#fff2e8"/><stop offset=".38" stop-color="#f59db8"/><stop offset=".78" stop-color="#c85880"/><stop offset="1" stop-color="#7e315d"/></linearGradient>
+      <linearGradient id="flowerPetalInner" x2=".85" y2="1"><stop stop-color="#fff0e8"/><stop offset=".46" stop-color="#e98bac"/><stop offset="1" stop-color="#a74674"/></linearGradient>
       <linearGradient id="flowerBud" x2=".1" y2="1"><stop stop-color="#f8d4cf"/><stop offset=".55" stop-color="#bd5478"/><stop offset="1" stop-color="#5d294d"/></linearGradient>
+      <radialGradient id="flowerCenter"><stop stop-color="#fff1bc"/><stop offset=".62" stop-color="#f4cf86"/><stop offset="1" stop-color="#d89a68"/></radialGradient>
       <filter id="flowerShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
     </defs>
     <rect width="1440" height="900" fill="#171018"/>
     <ellipse cx="720" cy="452" rx="520" ry="380" fill="url(#flowerGlow)" filter="url(#flowerShadow)"/>
-    <g class="work-bloom" transform="translate(720 430)">
-      <ellipse cx="0" cy="170" rx="188" ry="42" fill="#09070b" opacity=".44"/>
+    <g class="work-bloom" transform="translate(720 450)">
       <g class="work-petals">
-        ${Array.from({length:6},(_,i)=>`<path d="M0 26C-96 -18 -118 -184 0 -282C118 -184 96 -18 0 26Z" fill="url(#flowerPetal)" stroke="#ffd8e2" stroke-opacity=".48" stroke-width="4" transform="rotate(${i*60})"/>`).join('')}
+        <g class="work-petal-layer work-petal-layer--outer">
+          ${Array.from({length:10},(_,i)=>`<g transform="rotate(${i*36})"><path d="M0 20C-42 -8 -82 -108 -18 -244C-8 -266 8 -266 18 -244C82 -108 42 -8 0 20Z" fill="url(#flowerPetal)" stroke="#ffd8e2" stroke-opacity=".66" stroke-width="3"/><path d="M0 9Q-8 -91 0 -225M-4 -83Q-22 -107 -39 -125M3 -132Q20 -153 34 -174" fill="none" stroke="#fff0e8" stroke-opacity=".54" stroke-width="2" stroke-linecap="round"/></g>`).join('')}
+        </g>
+        <g class="work-petal-layer work-petal-layer--inner">
+          ${Array.from({length:10},(_,i)=>`<g transform="rotate(${i*36 + 18})"><path d="M0 15C-31 -6 -56 -75 -13 -174C-5 -191 6 -191 13 -174C56 -75 31 -6 0 15Z" fill="url(#flowerPetalInner)" stroke="#ffe2e6" stroke-opacity=".68" stroke-width="2.5"/><path d="M0 5Q-4 -71 0 -160M-3 -71Q-15 -91 -27 -106" fill="none" stroke="#fff2e9" stroke-opacity=".62" stroke-width="1.7" stroke-linecap="round"/></g>`).join('')}
+        </g>
       </g>
-      <circle r="82" fill="url(#flowerBud)" stroke="#ffd3df" stroke-opacity=".72" stroke-width="5"/>
-      <g fill="#f1b1bd" stroke="#ffe1de" stroke-opacity=".74" stroke-width="3">
-        <ellipse cx="-42" cy="-18" rx="18" ry="32" transform="rotate(-28)"/>
-        <ellipse cx="42" cy="-18" rx="18" ry="32" transform="rotate(28)"/>
-        <ellipse cx="-42" cy="35" rx="18" ry="32" transform="rotate(28)"/>
-        <ellipse cx="42" cy="35" rx="18" ry="32" transform="rotate(-28)"/>
-        <circle r="24" fill="#f6d38e"/>
+      <g class="work-center">
+        <circle r="46" fill="url(#flowerCenter)" stroke="#fff0b2" stroke-width="4"/>
+        <circle r="34" fill="none" stroke="#fff6d8" stroke-opacity=".72" stroke-width="2"/>
+        <path d="M0-33V-20M23-23 14-14M33 0H20M23 23 14 14M0 33V20M-23 23-14 14M-33 0H-20M-23-23-14-14" stroke="#fff2c7" stroke-opacity=".8" stroke-width="2.2" stroke-linecap="round"/>
+        <g fill="#fff7d5"><circle cy="-27" r="3.2"/><circle cx="27" r="3.2"/><circle cy="27" r="3.2"/><circle cx="-27" r="3.2"/><circle cx="19" cy="-19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><circle cx="-19" cy="19" r="2.5"/><circle cx="-19" cy="-19" r="2.5"/></g>
+        <circle r="10" fill="#fff5d0"/>
+        <circle r="4" fill="#e1a56f"/>
       </g>
-      <g fill="#fff0b2">
-        ${Array.from({length:18},(_,i)=>{const a=i*20*Math.PI/180; const r=58+(i%3)*8; return `<circle cx="${Math.cos(a)*r}" cy="${Math.sin(a)*r}" r="5"/>`;}).join('')}
+      <g class="work-bud">
+        <path d="M0 108C-67 78-83 11-55-53-33-103-10-137 0-150 10-137 33-103 55-53 83 11 67 78 0 108Z" fill="url(#flowerBud)" stroke="#ffd3df" stroke-opacity=".88" stroke-width="5"/>
+        <path d="M0 88C-14 39-12-30 0-113M-42-9Q-27 4-4 18M42-9Q27 4 4 18" fill="none" stroke="#ffe8df" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+        <path d="M-21-83Q-10-109 0-123M21-83Q10-109 0-123" fill="none" stroke="#fff0e8" stroke-opacity=".38" stroke-width="2"/>
       </g>
-      <path d="M0 110C-5 410 22 520 70 610" fill="none" stroke="#9e9b73" stroke-width="22" stroke-linecap="round"/>
-      <path d="M28 440Q-75 360-151 424Q-86 502 24 476" fill="#7d8061" stroke="#c0b78a" stroke-opacity=".42" stroke-width="4"/>
-      <path d="M44 510Q145 424 222 488Q161 570 50 550" fill="#6d7358" stroke="#c0b78a" stroke-opacity=".42" stroke-width="4"/>
     </g>
-    ${Array.from({length:6},(_,i)=>`<g class="work-frame-ring" transform="rotate(${i*60} 720 430)" opacity="${i===0?1:.22}"><ellipse cx="720" cy="430" rx="370" ry="218" fill="none" stroke="#f4b1c6" stroke-opacity=".34" stroke-width="2"/></g>`).join('')}`;
+    `;
   artwork.portfolio = `<defs><radialGradient id="portfolioGlow"><stop stop-color="#e7a772" stop-opacity=".3"/><stop offset=".56" stop-color="#91506f" stop-opacity=".22"/><stop offset="1" stop-color="#201320" stop-opacity="0"/></radialGradient></defs><g class="film-frame film-frame--0"><rect width="1440" height="900" fill="#211522"/><ellipse cx="720" cy="430" rx="830" ry="480" fill="url(#portfolioGlow)"/><ellipse cx="720" cy="440" rx="520" ry="290" fill="none" stroke="#e4c990" stroke-opacity=".22" stroke-width="2"/><ellipse cx="720" cy="440" rx="610" ry="340" fill="none" stroke="#d98ea6" stroke-opacity=".16" stroke-width="1"/></g><g class="film-frame film-frame--1"><rect width="1440" height="900" fill="#211522"/><ellipse cx="720" cy="430" rx="830" ry="480" fill="url(#portfolioGlow)"/><ellipse cx="720" cy="440" rx="520" ry="290" fill="none" stroke="#d98ea6" stroke-opacity=".22" stroke-width="2"/><ellipse cx="720" cy="440" rx="610" ry="340" fill="none" stroke="#e4c990" stroke-opacity=".16" stroke-width="1"/></g><g class="film-frame film-frame--2"><rect width="1440" height="900" fill="#211522"/><ellipse cx="720" cy="430" rx="830" ry="480" fill="url(#portfolioGlow)"/><ellipse cx="720" cy="440" rx="520" ry="290" fill="none" stroke="#e4c990" stroke-opacity=".22" stroke-width="2"/><ellipse cx="720" cy="440" rx="610" ry="340" fill="none" stroke="#d98ea6" stroke-opacity=".16" stroke-width="1"/></g><g class="film-frame film-frame--3"><rect width="1440" height="900" fill="#211522"/><ellipse cx="720" cy="430" rx="830" ry="480" fill="url(#portfolioGlow)"/><ellipse cx="720" cy="440" rx="520" ry="290" fill="none" stroke="#d98ea6" stroke-opacity=".22" stroke-width="2"/><ellipse cx="720" cy="440" rx="610" ry="340" fill="none" stroke="#e4c990" stroke-opacity=".16" stroke-width="1"/></g><g class="film-frame film-frame--4"><rect width="1440" height="900" fill="#211522"/><ellipse cx="720" cy="430" rx="830" ry="480" fill="url(#portfolioGlow)"/><ellipse cx="720" cy="440" rx="520" ry="290" fill="none" stroke="#e4c990" stroke-opacity=".22" stroke-width="2"/><ellipse cx="720" cy="440" rx="610" ry="340" fill="none" stroke="#d98ea6" stroke-opacity=".16" stroke-width="1"/></g><g class="film-frame film-frame--5"><rect width="1440" height="900" fill="#211522"/><ellipse cx="720" cy="430" rx="830" ry="480" fill="url(#portfolioGlow)"/><ellipse cx="720" cy="440" rx="520" ry="290" fill="none" stroke="#d98ea6" stroke-opacity=".22" stroke-width="2"/><ellipse cx="720" cy="440" rx="610" ry="340" fill="none" stroke="#e4c990" stroke-opacity=".16" stroke-width="1"/></g>`;
   artwork.contact = `<defs><radialGradient id="contactGlow"><stop stop-color="#f5d399" stop-opacity=".74"/><stop offset=".33" stop-color="#ac6bb8" stop-opacity=".34"/><stop offset="1" stop-color="#21142b" stop-opacity="0"/></radialGradient></defs><g class="film-frame film-frame--0"><rect width="1440" height="900" fill="#21142b"/><ellipse cx="720" cy="444" rx="680" ry="410" fill="url(#contactGlow)"/><path d="M0 606Q330 412 720 588t720-2" fill="none" stroke="#bd92d4" stroke-opacity=".42" stroke-width="3"/><path d="M0 646Q340 474 720 627t720-3" fill="none" stroke="#f0d091" stroke-opacity=".46" stroke-width="2"/><circle cx="720" cy="428" r="14" fill="#ffe5a8"/><g fill="#eddbff"><circle cx="274" cy="226" r="3"/><circle cx="1050" cy="188" r="2"/><circle cx="1234" cy="374" r="3"/><circle cx="381" cy="706" r="2"/></g></g><g class="film-frame film-frame--1"><rect width="1440" height="900" fill="#21142b"/><ellipse cx="720" cy="410" rx="790" ry="490" fill="url(#contactGlow)"/><circle cx="720" cy="430" r="285" fill="none" stroke="#dfb6ed" stroke-opacity=".42" stroke-width="3"/><circle cx="720" cy="430" r="226" fill="none" stroke="#f0d091" stroke-opacity=".68" stroke-width="3"/><path d="M520 412Q720 250 920 412V635Q720 494 520 635Z" fill="#573e70" stroke="#e6c6ec" stroke-opacity=".82" stroke-width="4"/><path d="M520 412 720 578l200-166M720 578v206" fill="none" stroke="#f0d091" stroke-width="4"/><circle cx="720" cy="430" r="18" fill="#fff1c8"/><g fill="#efdfff" opacity=".8"><circle cx="300" cy="270" r="3"/><circle cx="1110" cy="230" r="2"/><circle cx="1040" cy="677" r="3"/><circle cx="392" cy="686" r="2"/></g></g>`;
   artwork.profile = `<defs>
@@ -242,7 +267,7 @@ function renderFilmArtwork(kind) {
   <g class="film-frame film-frame--0"><rect width="1440" height="900" fill="#140d0b"/><ellipse class="profile-horizon-glow" cx="720" cy="448" rx="930" ry="370" fill="url(#profileDawn)"/><g class="profile-horizon-drift"><path d="M0 510Q142 482 274 507t237-4q156-35 291-1t260 0q153-44 378 9V900H0Z" fill="#351d18"/><path d="M0 572Q176 535 335 565t264-8q141-47 290 0t264-3q119-29 287 9V900H0Z" fill="#241715"/><path d="M0 628Q194 584 356 627t293-9q144-39 282 1t292-6q111-28 217 2V900H0Z" fill="#190f0e"/></g><circle cx="720" cy="497" r="42" fill="#ffb65f" opacity=".42" filter="url(#profileBloom)"/><circle class="profile-sun" cx="720" cy="497" r="22" fill="url(#profileSolarCore)"/></g>
   <g class="film-frame film-frame--1"><rect width="1440" height="900" fill="#140d0b"/><circle class="profile-solar-halo" cx="720" cy="450" r="400" fill="url(#profileSolarGlow)"/><g class="profile-ripple-rings" fill="none" filter="url(#profileRipple)"><ellipse cx="720" cy="450" rx="780" ry="280" stroke="#6b3b2e" stroke-opacity=".86" stroke-width="66"/><ellipse cx="720" cy="450" rx="700" ry="238" stroke="#9e5e40" stroke-opacity=".72" stroke-width="30"/><ellipse cx="720" cy="450" rx="600" ry="198" stroke="#e0a96b" stroke-opacity=".7" stroke-width="6"/><ellipse cx="720" cy="450" rx="480" ry="156" stroke="#c8875b" stroke-opacity=".55" stroke-width="4"/></g><circle cx="720" cy="450" r="54" fill="#ffb65f" opacity=".42" filter="url(#profileBloom)"/><circle class="profile-sun" cx="720" cy="450" r="15" fill="#fff5c7"/></g>
   <g class="film-frame film-frame--2"><rect width="1440" height="900" fill="#1b100e"/><circle class="profile-solar-halo" cx="720" cy="456" r="438" fill="url(#profileSolarGlow)"/><g class="profile-sun-rays"><path d="M720 0v122M720 790v110M0 456h322M1118 456h322M438 174l129 129M873 609l129 129M1002 174 873 303M567 609 438 738" fill="none" stroke="#e3cf83" stroke-opacity=".72" stroke-width="2.5"/></g><circle cx="720" cy="456" r="112" fill="#ffdc80" opacity=".34" filter="url(#profileBloom)"/><circle class="profile-sun-core" cx="720" cy="456" r="97" fill="url(#profileSunDisk)"/><g class="profile-sun-stars" fill="#e2c36e"><circle cx="683" cy="334" r="2.5"/><circle cx="1092" cy="630" r="2.5"/><circle cx="317" cy="510" r="2"/><circle cx="1080" cy="180" r="1.5"/><circle cx="204" cy="752" r="1.5"/></g></g>
-  <g class="film-frame film-frame--3"><rect width="1440" height="900" fill="#1b100e"/><circle class="profile-solar-halo" cx="720" cy="456" r="470" fill="url(#profileSolarGlow)"/><g class="profile-orbit-spin"><g class="profile-orbit-emerge"><g fill="none" stroke="#ffdfa1" stroke-opacity=".72"><ellipse cx="720" cy="456" rx="340" ry="118" stroke-width="3" transform="rotate(-24 720 456)"/><ellipse cx="720" cy="456" rx="270" ry="176" stroke-width="2" transform="rotate(42 720 456)"/><ellipse cx="720" cy="456" rx="192" ry="310" stroke-width="2" transform="rotate(18 720 456)"/></g><circle cx="720" cy="456" r="284" fill="none" stroke="#f4b77a" stroke-opacity=".5" stroke-width="2" stroke-dasharray="2 16"/><g fill="#ffe6aa"><circle cx="423" cy="322" r="8"/><circle cx="1018" cy="590" r="7"/><circle cx="582" cy="746" r="6"/><circle cx="875" cy="165" r="6"/></g><circle cx="720" cy="456" r="106" fill="url(#profileSunDisk)" stroke="#fff1bc" stroke-opacity=".86" stroke-width="3"/><path d="M720 390 735 440 786 456 735 472 720 522 705 472 654 456 705 440Z" fill="#fff5c3" fill-opacity=".72"/><circle cx="720" cy="456" r="16" fill="#fffbd0"/></g></g></g>`;
+  <g class="film-frame film-frame--3"><rect width="1440" height="900" fill="#1b100e"/><circle class="profile-solar-halo" cx="720" cy="456" r="370" fill="url(#profileSolarGlow)"/><g class="profile-sun-rings" fill="none" stroke="#f4b77a" stroke-opacity=".28" stroke-width="1.5"><circle cx="720" cy="456" r="164"/><circle cx="720" cy="456" r="220"/><circle cx="720" cy="456" r="276"/><circle cx="720" cy="456" r="332"/></g><circle cx="720" cy="456" r="106" fill="url(#profileSunDisk)" stroke="#fff1bc" stroke-opacity=".78" stroke-width="3"/></g>`;
   artwork.education = `<defs>
     <linearGradient id="educationSky" x2="0" y2="1"><stop stop-color="#45334d"/><stop offset=".52" stop-color="#bd7180"/><stop offset="1" stop-color="#f1bc72"/></linearGradient>
     <radialGradient id="educationHalo"><stop stop-color="#fff8d5" stop-opacity=".9"/><stop offset=".16" stop-color="#ffe5a0" stop-opacity=".72"/><stop offset=".38" stop-color="#ffce80" stop-opacity=".48"/><stop offset=".66" stop-color="#f49a9d" stop-opacity=".3"/><stop offset="1" stop-color="#df8493" stop-opacity="0"/></radialGradient>
@@ -270,7 +295,7 @@ function renderFilmArchive(track, profile, index) {
     return `<section class="film-archive film-archive--${variant}" data-reveal>${heading}<div class="chapter-section-heading"><span>SELECTED RECORDS</span><i>${String(track.items.length).padStart(2, '0')} ENTRIES</i></div>${renderEntries(track, variant)}</section>`;
   }
   if (track.kind === 'portfolio') {
-    return `<section class="film-archive film-archive--portfolio" data-reveal>${heading}<div class="chapter-section-heading"><span>FINAL OUTCOMES / 2020—2026</span><i>SELECT A FRAME TO VIEW / DOWNLOAD ORIGINAL</i></div>${renderPortfolioGallery(track.projects)}</section>`;
+    return `<section class="film-archive film-archive--portfolio" data-reveal>${heading}<div class="chapter-section-heading"><span>FINAL OUTCOMES / 2020—2026</span><i>SCROLL TO EXPLORE / SELECT TO VIEW HIGH-RES</i></div>${renderPortfolioGallery(track.projects)}</section>`;
   }
   if (track.kind === 'skills') {
     return `<section class="film-archive film-archive--skills" data-reveal>${heading}<div class="skill-list">${track.skills.map(([label, value], itemIndex) => `<div class="skill-row" data-reveal style="--entry-index:${itemIndex}"><span>${label}</span><strong>${value}</strong><i>0${itemIndex + 1}</i></div>`).join('')}</div></section>`;

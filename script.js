@@ -134,18 +134,19 @@ function updateFilmFrame() {
 		projectFrame.toggleAttribute('inert', inactive);
 	});
 
-	if (stage.classList.contains('film-stage--research') || stage.classList.contains('film-stage--work')) {
-		const planets = [...stage.querySelectorAll('[data-orbit-planet]')];
-		const planetIndex = planets.length > 1 ? progress * (planets.length - 1) : 0;
-		planets.forEach(planet => {
-			const index = Number(planet.dataset.orbitPosition);
-			const distance = index - planetIndex;
-			const x = 720 + distance * 390;
-			const y = 328 + distance * distance * 58 + Math.sin(index * 0.9 + progress * Math.PI) * 16;
-			const scale = Math.max(0.28, (1.08 - Math.abs(distance) * 0.24) * Number(planet.dataset.orbitScale));
-			const rotation = Number(planet.dataset.orbitAngle) + index * 19 - progress * 180;
-			planet.setAttribute('transform', `translate(${x} ${y}) rotate(${rotation}) scale(${scale})`);
-			planet.querySelector('[data-orbit-label]')?.setAttribute('transform', `rotate(${-rotation} 0 190)`);
+	if (stage.classList.contains('film-stage--research')) {
+		const viewScale = Math.max(stage.clientWidth / 1440, stage.clientHeight / 900);
+		const viewWidth = stage.clientWidth / viewScale;
+		const viewLeft = (1440 - viewWidth) / 2;
+		stage.querySelectorAll('[data-swim-creature]').forEach(fish => {
+			const phase = progress * Math.PI * 2 + Number(fish.dataset.swimPhase);
+			const direction = Number(fish.dataset.swimDirection);
+			const range = Number(fish.dataset.swimRange) * viewWidth;
+			const scale = Number(fish.dataset.swimScale);
+			const x = viewLeft + Number(fish.dataset.swimX) * viewWidth + direction * (progress - .5) * range * 2;
+			const y = Number(fish.dataset.swimY) + Math.sin(phase) * 46;
+			const tilt = Math.sin(phase) * 5;
+			fish.setAttribute('transform', `translate(${x} ${y}) rotate(${tilt}) scale(${direction * scale} ${scale})`);
 		});
 	}
 }

@@ -57,7 +57,7 @@ export const resumeContent = {
         { title: 'Ghost Festival', detail: 'Illustration / Final outcome', finalPage: 3 },
         { title: 'Letter to Father', detail: 'Visual art book / Final artwork', finalPage: 6 },
         { title: 'Letter to Father — Book Form', detail: 'Artist book / Final form', finalPage: 7 },
-        { title: 'Ineffective Socializing', detail: 'Sculpture / Final outcome', finalPage: 12 },
+        { title: 'Ineffective Socializing', detail: 'Sculpture / Final outcome', finalPage: 8 },
         { title: 'Folding Beijing', detail: 'Installation / Final outcome', finalPage: 16 },
         { title: 'Hysterical Literature', detail: 'Project documentation / Final outcome', finalPage: 20 }
       ]
