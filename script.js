@@ -126,7 +126,11 @@ function updateFilmFrame() {
 		});
 	}
 	stage.style.setProperty('--scrub-progress', String(progress));
-	stage.style.setProperty('--scene-scale', String(1.02 + progress * 0.06));
+	const zoomRange = stage.classList.contains('film-stage--work') ? 0.38 : 0.06;
+	stage.style.setProperty('--scene-scale', String(1.02 + progress * zoomRange));
+	if (stage.classList.contains('film-stage--work')) {
+		stage.style.setProperty('--flower-rotation', `${progress * 360}deg`);
+	}
 
 	stage.querySelectorAll('[data-project-frame]').forEach((projectFrame, index) => {
 		const inactive = index !== frame;
