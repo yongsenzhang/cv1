@@ -36,7 +36,7 @@
 .player-shell .disc-shine:before { display:block; opacity:.72; }
 .player-shell .disc-label { width:43%; border:3px solid #1b101b; background:#21131f; box-shadow:0 0 0 2px rgba(255,225,192,.35), inset 0 0 12px rgba(0,0,0,.62); }
 .player-shell .disc-label:before { content:''; position:absolute; z-index:0; inset:15%; border:1px solid rgba(255,228,190,.48); border-radius:50%; background:conic-gradient(from 220deg, #f8d28b 0deg, #8ccbd3 70deg, #5e8bc5 145deg, #83b99a 210deg, #f4cb69 270deg, #e68768 330deg, #f8d28b 360deg); }
-.player-shell .disc-label-type { z-index:1; fill:#f2c45f; font-family:var(--mono); font-size:6.8px; font-weight:500; letter-spacing:.8px; }
+.player-shell .disc-label-type { z-index:1; fill:#f2c45f; font-family:var(--mono); font-size:5.2px; font-weight:500; letter-spacing:.4px; }
 
 .portfolio-thumb { position:relative; display:block; min-width:0; padding:0; border:0; background:#0d0b0f; cursor:zoom-in; overflow:hidden; text-align:left; }
 .portfolio-thumb img { transition:transform .6s cubic-bezier(.2,.7,.2,1), filter .4s ease; }
@@ -132,7 +132,7 @@ h1 em { color:var(--orange); font-style:normal; margin-left:0; }
 .disc-center-mark { position:absolute; z-index:3; top:50%; left:50%; width:28%; height:auto; aspect-ratio:1; overflow:visible; transform:translate(-50%,-50%); }
 .disc-label .disc-label-mark { display:none; }
 .disc-label-type { position:absolute; inset:0; width:100%; height:100%; overflow:visible; fill:#713044; font:500 8px var(--mono); letter-spacing:1.6px; }
-.tonearm { position:absolute; z-index:2; top:6%; right:10%; display:block; width:42%; height:55%; overflow:visible; transform:rotate(6deg); transform-box:fill-box; transform-origin:84% 12%; transition:transform .5s ease; }
+.tonearm { position:absolute; z-index:2; top:6%; right:-5%; display:block; width:42%; height:55%; overflow:visible; transform:rotate(6deg); transform-box:fill-box; transform-origin:84% 12%; transition:transform .5s ease; }
 .tonearm-pivot { fill:var(--paper); stroke:var(--orange); stroke-width:9; }
 .tonearm-pivot-core { fill:var(--orange); fill-opacity:.24; stroke:var(--orange); stroke-width:3; }
 .tonearm-shaft { fill:none; stroke:var(--orange); stroke-width:8; stroke-linecap:round; stroke-linejoin:round; }
@@ -320,7 +320,7 @@ h1 em { color:var(--orange); font-style:normal; margin-left:0; }
 
 @media (max-width:760px) {
   .disc-case { width:min(86vw, 350px); }
-  .tonearm { top:2%; right:3%; }
+  .tonearm { top:2%; right:-8%; }
   .tonearm { width:42%; height:70%; }
 }
 
@@ -409,13 +409,15 @@ html, body { overflow-x:clip; }
 .film-stage--work .film-mouse-glow { background:radial-gradient(ellipse 32vw 34vh at var(--pointer-x, 50%) var(--pointer-y, 45%), rgba(255,145,192,.28), transparent 74%); }
 .film-stage--work [data-orbit-label] { display:none; }
 .profile-solar-halo, .profile-horizon-glow { transform-box:fill-box; transform-origin:center; animation:solar-halo-breathe 5s ease-in-out infinite alternate; }
-.film-stage--profile .film-frame--3 .profile-solar-halo { opacity:.72; animation:none; }
+.film-stage--profile .film-frame--3 .profile-solar-halo { opacity:.72; animation:solar-halo-breathe 5s ease-in-out infinite alternate; }
 .film-stage--skills .film-frame--3 > rect:first-child { fill:url(#skillsBackdrop); }
 .profile-horizon-drift { transform-box:view-box; animation:horizon-drift 18s ease-in-out infinite alternate; }
 .profile-ripple-rings { transform-box:view-box; transform-origin:50% 50%; animation:solar-rays-turn 90s linear infinite reverse; }
-.profile-sun-rays { transform-box:view-box; transform-origin:50% 50.7%; animation:solar-rays-turn 72s linear infinite; }
+.profile-sun-rays, .profile-sun-ring { transform-box:view-box; transform-origin:50% 44.45%; animation:solar-rays-turn 72s linear infinite; }
+.profile-sun-ring { animation-duration:96s; animation-direction:reverse; }
 .profile-sun-core { transform-box:fill-box; transform-origin:center; animation:solar-halo-breathe 4.5s ease-in-out infinite alternate; }
 .profile-sun-stars { animation:sun-stars-twinkle 3s ease-in-out infinite alternate; }
+.work-sparkles { animation:sun-stars-twinkle 4s ease-in-out infinite alternate; }
 .profile-orbit-spin { transform-box:view-box; transform-origin:50% 50.7%; animation:profile-orbit-turn 48s linear infinite; }
 .profile-orbit-emerge { transform-box:view-box; transform-origin:50% 50.7%; opacity:.2; transform:scale(.3); }
 .film-stage--profile .film-frame--2, .film-stage--profile .film-frame--3 { transform:translateY(-5vh); }
@@ -431,15 +433,30 @@ html, body { overflow-x:clip; }
   opacity:var(--scrub-progress, 0);
   transition:transform .12s linear, opacity .12s linear;
 }
+.work-stem {
+  transform-box:fill-box;
+  transform-origin:50% 0;
+  transform:scaleY(calc(.86 + var(--scrub-progress, 0) * .14));
+  transition:transform .12s linear;
+}
+.work-leaf {
+  transform-box:fill-box;
+  transform:scale(calc(.2 + var(--scrub-progress, 0) * .8));
+  opacity:calc(.7 + var(--scrub-progress, 0) * .3);
+  transition:transform .12s linear, opacity .12s linear;
+}
+.work-leaf--left { transform-origin:100% 50%; }
+.work-leaf--right { transform-origin:0 50%; }
 .work-center {
   transform-box:fill-box;
   transform-origin:center;
   transform:scale(calc(.72 + var(--scrub-progress, 0) * .28));
+  opacity:calc(.35 + var(--scrub-progress, 0) * .65);
 }
 .work-bud {
   transform-box:fill-box;
   transform-origin:center;
-  transform:scale(calc(1 - var(--scrub-progress, 0) * .8));
+  transform:scale(calc(.38 + var(--scrub-progress, 0) * .26));
   opacity:calc(1 - var(--scrub-progress, 0));
   transition:transform .12s linear, opacity .12s linear;
 }
@@ -480,7 +497,7 @@ html, body { overflow-x:clip; }
   .film-stage { position:relative; }
   .film-beats { display:none; }
   .film-frame { transition:none; }
-  .film-stage-grain, .profile-solar-halo, .profile-horizon-glow, .profile-horizon-drift, .profile-ripple-rings, .profile-sun-rays, .profile-sun-core, .profile-sun-stars, .profile-orbit-spin, .profile-orbit-emerge, .education-moon-halo, .education-moon { animation:none; }
+  .film-stage-grain, .profile-solar-halo, .profile-horizon-glow, .profile-horizon-drift, .profile-ripple-rings, .profile-sun-rays, .profile-sun-ring, .profile-sun-core, .profile-sun-stars, .profile-orbit-spin, .profile-orbit-emerge, .education-moon-halo, .education-moon, .work-sparkles { animation:none; }
   .film-stage[data-frame] .film-frame { opacity:0; }
   .film-stage[data-frame] .film-frame--0 { opacity:1; }
   .portfolio-project-frame { display:none; }

@@ -234,36 +234,56 @@ function renderFilmArtwork(kind) {
     ${mantaMarkup}
     ${sharkMarkup}`;
   artwork.work = `<defs>
-      <radialGradient id="flowerGlow"><stop stop-color="#ffd7df" stop-opacity=".74"/><stop offset=".42" stop-color="#c95e88" stop-opacity=".24"/><stop offset="1" stop-color="#171018" stop-opacity="0"/></radialGradient>
-      <linearGradient id="flowerPetal" x2=".2" y2="1"><stop stop-color="#fff2e8"/><stop offset=".38" stop-color="#f59db8"/><stop offset=".78" stop-color="#c85880"/><stop offset="1" stop-color="#7e315d"/></linearGradient>
-      <linearGradient id="flowerPetalInner" x2=".85" y2="1"><stop stop-color="#fff0e8"/><stop offset=".46" stop-color="#e98bac"/><stop offset="1" stop-color="#a74674"/></linearGradient>
+      <linearGradient id="flowerBackdrop" x2="1" y2="1"><stop stop-color="#211323"/><stop offset=".52" stop-color="#321827"/><stop offset="1" stop-color="#11131b"/></linearGradient>
+      <radialGradient id="flowerGlow" cx=".46" cy=".42" r=".62"><stop stop-color="#ffe4dc" stop-opacity=".38"/><stop offset=".38" stop-color="#d87594" stop-opacity=".2"/><stop offset=".72" stop-color="#6e354d" stop-opacity=".08"/><stop offset="1" stop-color="#171018" stop-opacity="0"/></radialGradient>
+      <linearGradient id="flowerPetal" x2=".2" y2="1"><stop stop-color="#fff5ec"/><stop offset=".38" stop-color="#f2a5bd"/><stop offset=".78" stop-color="#c85880"/><stop offset="1" stop-color="#713257"/></linearGradient>
+      <linearGradient id="flowerPetalInner" x2=".85" y2="1"><stop stop-color="#fff4e9"/><stop offset=".46" stop-color="#e98bac"/><stop offset="1" stop-color="#a74674"/></linearGradient>
       <linearGradient id="flowerBud" x2=".1" y2="1"><stop stop-color="#f8d4cf"/><stop offset=".55" stop-color="#bd5478"/><stop offset="1" stop-color="#5d294d"/></linearGradient>
+      <linearGradient id="flowerLeaf" x2="1" y2="1"><stop stop-color="#bacb9b"/><stop offset=".58" stop-color="#789477"/><stop offset="1" stop-color="#496452"/></linearGradient>
       <radialGradient id="flowerCenter"><stop stop-color="#fff1bc"/><stop offset=".62" stop-color="#f4cf86"/><stop offset="1" stop-color="#d89a68"/></radialGradient>
-      <filter id="flowerShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
     </defs>
-    <rect width="1440" height="900" fill="#171018"/>
-    <ellipse cx="720" cy="452" rx="520" ry="380" fill="url(#flowerGlow)" filter="url(#flowerShadow)"/>
-    <g class="work-bloom" transform="translate(720 450)">
+    <rect width="1440" height="900" fill="url(#flowerBackdrop)"/>
+    <circle cx="720" cy="360" r="340" fill="url(#flowerGlow)"/>
+    <g fill="none" stroke="#f4c6cf" stroke-opacity=".12">
+      <ellipse cx="720" cy="452" rx="570" ry="330" transform="rotate(-18 720 452)" stroke-width="2"/>
+      <ellipse cx="720" cy="452" rx="650" ry="390" transform="rotate(18 720 452)" stroke-width="1" stroke-dasharray="2 14"/>
+    </g>
+    <g class="work-sparkles" fill="#f8d9b2">
+      <circle cx="238" cy="248" r="3"/><circle cx="1176" cy="204" r="2.5"/><circle cx="1268" cy="598" r="3"/>
+      <circle cx="354" cy="704" r="2"/><circle cx="1048" cy="746" r="2"/>
+      <path d="M420 300v12m-6-6h12M1110 378v10m-5-5h10M592 760v8m-4-4h8"/>
+    </g>
+    <g class="work-bloom" transform="translate(720 360) scale(.58)">
+      <g class="work-stem" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M0 30C-5 83 8 128 0 170" stroke="#526d57" stroke-width="14"/>
+        <path d="M0 39C-4 88 6 132 0 161" stroke="#b1c391" stroke-opacity=".58" stroke-width="3"/>
+      </g>
+      <g class="work-leaves">
+        <g class="work-leaf work-leaf--left">
+          <path d="M0 151C-37 120-89 103-130 119C-110 156-54 179-2 160Q-1 155 0 151Z" fill="url(#flowerLeaf)" stroke="#c3d0a6" stroke-opacity=".64" stroke-width="2.4"/>
+          <path d="M-4 156C-40 135-82 119-120 122" fill="none" stroke="#e1e4bc" stroke-opacity=".52" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g class="work-leaf work-leaf--right">
+          <path d="M0 112C32 77 78 59 122 72C105 112 54 136 0 121Z" fill="url(#flowerLeaf)" stroke="#c3d0a6" stroke-opacity=".64" stroke-width="2.4"/>
+          <path d="M4 116C38 94 78 78 114 74" fill="none" stroke="#e1e4bc" stroke-opacity=".52" stroke-width="2" stroke-linecap="round"/>
+        </g>
+      </g>
       <g class="work-petals">
         <g class="work-petal-layer work-petal-layer--outer">
-          ${Array.from({length:10},(_,i)=>`<g transform="rotate(${i*36})"><path d="M0 20C-42 -8 -82 -108 -18 -244C-8 -266 8 -266 18 -244C82 -108 42 -8 0 20Z" fill="url(#flowerPetal)" stroke="#ffd8e2" stroke-opacity=".66" stroke-width="3"/><path d="M0 9Q-8 -91 0 -225M-4 -83Q-22 -107 -39 -125M3 -132Q20 -153 34 -174" fill="none" stroke="#fff0e8" stroke-opacity=".54" stroke-width="2" stroke-linecap="round"/></g>`).join('')}
+          ${Array.from({length:8},(_,i)=>`<g transform="rotate(${i*45})"><path d="M0 18C-34 -12 -66 -108 -15 -240C-6 -263 6 -263 15 -240C66 -108 34 -12 0 18Z" fill="url(#flowerPetal)" stroke="#ffd8e2" stroke-opacity=".48" stroke-width="2.4"/>${i % 2 === 0 ? '<path d="M0 8C-5 -58 -4 -150 0 -235" fill="none" stroke="#fff3ec" stroke-opacity=".24" stroke-width="1.5" stroke-linecap="round"/>' : ''}</g>`).join('')}
         </g>
         <g class="work-petal-layer work-petal-layer--inner">
-          ${Array.from({length:10},(_,i)=>`<g transform="rotate(${i*36 + 18})"><path d="M0 15C-31 -6 -56 -75 -13 -174C-5 -191 6 -191 13 -174C56 -75 31 -6 0 15Z" fill="url(#flowerPetalInner)" stroke="#ffe2e6" stroke-opacity=".68" stroke-width="2.5"/><path d="M0 5Q-4 -71 0 -160M-3 -71Q-15 -91 -27 -106" fill="none" stroke="#fff2e9" stroke-opacity=".62" stroke-width="1.7" stroke-linecap="round"/></g>`).join('')}
+          ${Array.from({length:8},(_,i)=>`<g transform="rotate(${i*45 + 22.5})"><path d="M0 13C-25 -5 -44 -72 -11 -169C-4 -188 5 -188 11 -169C44 -72 25 -5 0 13Z" fill="url(#flowerPetalInner)" stroke="#ffe2e6" stroke-opacity=".52" stroke-width="2"/></g>`).join('')}
         </g>
       </g>
       <g class="work-center">
         <circle r="46" fill="url(#flowerCenter)" stroke="#fff0b2" stroke-width="4"/>
-        <circle r="34" fill="none" stroke="#fff6d8" stroke-opacity=".72" stroke-width="2"/>
-        <path d="M0-33V-20M23-23 14-14M33 0H20M23 23 14 14M0 33V20M-23 23-14 14M-33 0H-20M-23-23-14-14" stroke="#fff2c7" stroke-opacity=".8" stroke-width="2.2" stroke-linecap="round"/>
-        <g fill="#fff7d5"><circle cy="-27" r="3.2"/><circle cx="27" r="3.2"/><circle cy="27" r="3.2"/><circle cx="-27" r="3.2"/><circle cx="19" cy="-19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><circle cx="-19" cy="19" r="2.5"/><circle cx="-19" cy="-19" r="2.5"/></g>
-        <circle r="10" fill="#fff5d0"/>
-        <circle r="4" fill="#e1a56f"/>
+        <g fill="#fff7d5"><circle cx="-16" cy="-12" r="3.2"/><circle cx="0" cy="-20" r="3.2"/><circle cx="16" cy="-12" r="3.2"/><circle cx="-16" cy="12" r="3.2"/><circle cx="0" cy="20" r="3.2"/><circle cx="16" cy="12" r="3.2"/></g>
+        <circle r="8" fill="#fff5d0"/>
       </g>
       <g class="work-bud">
-        <path d="M0 108C-67 78-83 11-55-53-33-103-10-137 0-150 10-137 33-103 55-53 83 11 67 78 0 108Z" fill="url(#flowerBud)" stroke="#ffd3df" stroke-opacity=".88" stroke-width="5"/>
-        <path d="M0 88C-14 39-12-30 0-113M-42-9Q-27 4-4 18M42-9Q27 4 4 18" fill="none" stroke="#ffe8df" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
-        <path d="M-21-83Q-10-109 0-123M21-83Q10-109 0-123" fill="none" stroke="#fff0e8" stroke-opacity=".38" stroke-width="2"/>
+        <path d="M0-170C34-141 70-94 75-42C82 18 54 68 20 91Q0 105-20 91C-54 68-82 18-75-42C-70-94-34-141 0-170Z" fill="url(#flowerBud)" stroke="#ffd3df" stroke-opacity=".76" stroke-width="4"/>
+        <path d="M-7-153C-44-111-53-52-28 25M7-153C44-111 53-52 28 25M-28 70Q-13 88 0 98Q13 88 28 70" fill="none" stroke="#ffe8df" stroke-opacity=".44" stroke-width="2.4" stroke-linecap="round"/>
       </g>
     </g>
     `;
@@ -279,7 +299,20 @@ function renderFilmArtwork(kind) {
   </defs>
   <g class="film-frame film-frame--0"><rect width="1440" height="900" fill="#140d0b"/><ellipse class="profile-horizon-glow" cx="720" cy="448" rx="930" ry="370" fill="url(#profileDawn)"/><g class="profile-horizon-drift"><path d="M0 510Q142 482 274 507t237-4q156-35 291-1t260 0q153-44 378 9V900H0Z" fill="#351d18"/><path d="M0 572Q176 535 335 565t264-8q141-47 290 0t264-3q119-29 287 9V900H0Z" fill="#241715"/><path d="M0 628Q194 584 356 627t293-9q144-39 282 1t292-6q111-28 217 2V900H0Z" fill="#190f0e"/></g><circle cx="720" cy="497" r="42" fill="#ffb65f" opacity=".42" filter="url(#profileBloom)"/><circle class="profile-sun" cx="720" cy="497" r="22" fill="url(#profileSolarCore)"/></g>
   <g class="film-frame film-frame--1"><rect width="1440" height="900" fill="#140d0b"/><circle class="profile-solar-halo" cx="720" cy="450" r="400" fill="url(#profileSolarGlow)"/><g class="profile-ripple-rings" fill="none" filter="url(#profileRipple)"><ellipse cx="720" cy="450" rx="780" ry="280" stroke="#6b3b2e" stroke-opacity=".86" stroke-width="66"/><ellipse cx="720" cy="450" rx="700" ry="238" stroke="#9e5e40" stroke-opacity=".72" stroke-width="30"/><ellipse cx="720" cy="450" rx="600" ry="198" stroke="#e0a96b" stroke-opacity=".7" stroke-width="6"/><ellipse cx="720" cy="450" rx="480" ry="156" stroke="#c8875b" stroke-opacity=".55" stroke-width="4"/></g><circle cx="720" cy="450" r="54" fill="#ffb65f" opacity=".42" filter="url(#profileBloom)"/><circle class="profile-sun" cx="720" cy="450" r="15" fill="#fff5c7"/></g>
-  <g class="film-frame film-frame--2"><rect width="1440" height="900" fill="#1b100e"/><circle class="profile-solar-halo" cx="720" cy="456" r="438" fill="url(#profileSolarGlow)"/><g class="profile-sun-rays"><path d="M720 0v122M720 790v110M0 456h322M1118 456h322M438 174l129 129M873 609l129 129M1002 174 873 303M567 609 438 738" fill="none" stroke="#e3cf83" stroke-opacity=".72" stroke-width="2.5"/></g><circle cx="720" cy="456" r="112" fill="#ffdc80" opacity=".34" filter="url(#profileBloom)"/><circle class="profile-sun-core" cx="720" cy="456" r="97" fill="url(#profileSunDisk)"/><g class="profile-sun-stars" fill="#e2c36e"><circle cx="683" cy="334" r="2.5"/><circle cx="1092" cy="630" r="2.5"/><circle cx="317" cy="510" r="2"/><circle cx="1080" cy="180" r="1.5"/><circle cx="204" cy="752" r="1.5"/></g></g>
+  <g class="film-frame film-frame--2">
+    <rect width="1440" height="900" fill="#1b100e"/>
+    <circle class="profile-solar-halo" cx="720" cy="400" r="438" fill="url(#profileSolarGlow)"/>
+    <g class="profile-sun-ring" fill="none" stroke="#f4d28a" stroke-opacity=".42" stroke-width="2">
+      <circle cx="720" cy="400" r="112" stroke-dasharray="2 12"/>
+      <circle cx="720" cy="400" r="121" stroke-opacity=".2"/>
+    </g>
+    <g class="profile-sun-rays" fill="none" stroke="#f5d992" stroke-opacity=".68" stroke-width="3" stroke-linecap="round">
+      <path d="M720 280v-24M805 315l17-17M840 400h24M805 485l17 17M720 520v24M635 485l-17 17M600 400h-24M635 315l-17-17"/>
+    </g>
+    <circle cx="720" cy="400" r="112" fill="#ffdc80" opacity=".3" filter="url(#profileBloom)"/>
+    <circle class="profile-sun-core" cx="720" cy="400" r="97" fill="url(#profileSunDisk)" stroke="#fff1bc" stroke-opacity=".7" stroke-width="2"/>
+    <g class="profile-sun-stars" fill="#e2c36e"><circle cx="683" cy="334" r="2.5"/><circle cx="1092" cy="630" r="2.5"/><circle cx="317" cy="510" r="2"/><circle cx="1080" cy="180" r="1.5"/><circle cx="204" cy="752" r="1.5"/></g>
+  </g>
   <g class="film-frame film-frame--3"><rect width="1440" height="900" fill="#1b100e"/><circle class="profile-solar-halo" cx="720" cy="456" r="370" fill="url(#profileSolarGlow)"/><g class="profile-sun-rings" fill="none" stroke="#f4b77a" stroke-opacity=".28" stroke-width="1.5"><circle cx="720" cy="456" r="164"/><circle cx="720" cy="456" r="220"/><circle cx="720" cy="456" r="276"/><circle cx="720" cy="456" r="332"/></g><circle cx="720" cy="456" r="106" fill="url(#profileSunDisk)" stroke="#fff1bc" stroke-opacity=".78" stroke-width="3"/></g>`;
   artwork.education = `<defs>
     <linearGradient id="educationSky" x2="0" y2="1"><stop stop-color="#45334d"/><stop offset=".52" stop-color="#bd7180"/><stop offset="1" stop-color="#f1bc72"/></linearGradient>
