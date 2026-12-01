@@ -362,22 +362,22 @@ html, body { overflow-x:clip; }
 .film-archive { position:relative; min-height:100svh; padding:clamp(70px, 10vw, 150px) clamp(24px, 9vw, 132px); overflow:hidden; }
 .film-archive-heading { display:flex; justify-content:space-between; gap:24px; padding-bottom:15px; border-bottom:1px solid currentColor; font:500 9px var(--mono); letter-spacing:.14em; opacity:.72; }
 .film-archive > h2 { margin:clamp(45px, 8vw, 110px) 0 clamp(32px, 6vw, 75px); font:600 clamp(50px, 9vw, 122px)/.88 'Cormorant Garamond', Georgia, serif; letter-spacing:-.045em; }
-.film-archive--profile { color:var(--film-cream); background:#1e0d0c; }
+.film-archive--profile { color:var(--film-cream); background:linear-gradient(180deg, #140d0b 0, rgba(30,13,12,0) 420px), #1e0d0c; }
 .film-archive-quote { max-width:980px; margin:0; font:600 clamp(32px, 6vw, 74px)/1 'Cormorant Garamond', Georgia, serif; letter-spacing:-.035em; }
-.film-archive--education { color:#fff6e8; background:radial-gradient(ellipse at 82% 18%, rgba(245,198,111,.18), transparent 34%), #473447; }
+.film-archive--education { color:#fff6e8; background:linear-gradient(180deg, #c99a75 0, rgba(112,76,94,.88) 140px, transparent 380px), radial-gradient(ellipse at 82% 18%, rgba(245,198,111,.18), transparent 34%), #473447; }
 .film-archive--education .chapter-side-note { position:static; max-width:420px; margin-bottom:55px; }
-.film-archive--work { color:#fff0eb; background:#171322; }
-.film-archive--research { color:#fff0dd; background:radial-gradient(ellipse at 68% 28%, rgba(224,167,94,.22), transparent 42%), #281b30; }
+.film-archive--work { color:#fff0eb; background:linear-gradient(180deg, #2b2236 0, rgba(23,19,34,0) 420px), #171322; }
+.film-archive--research { color:#fff0dd; background:linear-gradient(180deg, #071323 0, rgba(40,27,48,0) 420px), radial-gradient(ellipse at 68% 28%, rgba(224,167,94,.22), transparent 42%), #281b30; }
 .film-archive--research .chapter-entries--research { margin-top:42px; }
-.film-archive--portfolio { color:#f1e7f8; background:#211522; }
+.film-archive--portfolio { color:#f1e7f8; background:linear-gradient(180deg, #07111e 0, rgba(33,21,34,0) 420px), #211522; }
 .film-archive--portfolio .chapter-section-heading { color:#d5bb8b; }
 .film-archive--portfolio .chapter-section-heading i { color:#b5a4ad; }
 .film-archive--portfolio .portfolio-gallery { margin-top:40px; }
-.film-archive--skills { color:#f1e7f8; background:#241b2b; }
+.film-archive--skills { color:#f1e7f8; background:linear-gradient(180deg, #071421 0, rgba(36,27,43,0) 420px), #241b2b; }
 .film-archive--skills .skill-row { border-color:rgba(255,255,255,.24); }
 .film-archive--skills .skill-row > span { color:#d5b9eb; }
 .film-archive--skills .skill-row > i { color:#9b8ba3; }
-.film-archive--contact { min-height:100svh; color:#f8edff; background:radial-gradient(ellipse at 50% 20%, rgba(178,115,199,.3), transparent 42%), #21142b; }
+.film-archive--contact { min-height:100svh; color:#f8edff; background:linear-gradient(180deg, #071421 0, rgba(33,20,43,0) 420px), radial-gradient(ellipse at 50% 20%, rgba(178,115,199,.3), transparent 42%), #21142b; }
 .film-archive--contact .film-archive-quote { margin-bottom:clamp(50px, 9vw, 120px); }
 .film-archive--contact .contact-panel { align-items:flex-start; flex-direction:column; gap:28px; }
 .film-archive--contact .contact-panel a { color:#f1d091; border-color:#f1d091; }
@@ -422,12 +422,26 @@ html, body { overflow-x:clip; }
 .profile-ripple-rings { transform-box:view-box; transform-origin:50% 50%; animation:solar-rays-turn 90s linear infinite reverse; }
 .profile-sun-rays, .profile-sun-ring { transform-box:view-box; transform-origin:50% 44.45%; animation:solar-rays-turn 72s linear infinite; }
 .profile-sun-ring { animation-duration:96s; animation-direction:reverse; }
+.profile-sun-rings { transform-box:view-box; transform-origin:50% 50.7%; animation:solar-rays-turn 96s linear infinite; }
 .profile-sun-core { transform-box:fill-box; transform-origin:center; animation:solar-halo-breathe 4.5s ease-in-out infinite alternate; }
 .profile-sun-stars { animation:sun-stars-twinkle 3s ease-in-out infinite alternate; }
 .work-sparkles { animation:sun-stars-twinkle 4s ease-in-out infinite alternate; }
 .work-flower-rotation { transform-box:fill-box; transform-origin:center; transform:rotate(var(--flower-rotation, 0deg)); }
 .profile-orbit-spin { transform-box:view-box; transform-origin:50% 50.7%; animation:profile-orbit-turn 48s linear infinite; }
 .profile-orbit-emerge { transform-box:view-box; transform-origin:50% 50.7%; opacity:.2; transform:scale(.3); }
+.skills-ring-pulse { transform-box:fill-box; transform-origin:center; animation:skills-ring-breathe 9s ease-in-out infinite alternate; }
+.skills-core-glow, .skills-core-pulse, .contact-glow-pulse, .contact-signal-point { transform-box:fill-box; transform-origin:center; animation:solar-halo-breathe 6s ease-in-out infinite alternate; }
+.skills-stars { animation:skills-star-glow 4.8s ease-in-out infinite alternate; }
+.skills-orbit-rings { transform-box:view-box; transform-origin:50% 48.5%; animation:solar-rays-turn 96s linear infinite; }
+.skills-orbit-rings--frame3 { animation-duration:112s; animation-direction:reverse; }
+.skills-waveform { transform-box:view-box; animation:skills-wave-drift 6s ease-in-out infinite alternate; }
+.skills-gold-wave { transform-box:view-box; animation:skills-wave-drift 7s ease-in-out -2s infinite alternate; }
+.contact-orbit-rings { transform-box:view-box; animation:solar-rays-turn 108s linear infinite; }
+.contact-orbit-rings--frame0 { transform-origin:50% 52.2%; }
+.contact-orbit-rings--frame1 { transform-origin:50% 47.8%; animation-direction:reverse; animation-duration:96s; }
+.contact-waveform { transform-box:view-box; animation:contact-wave-shift 7s ease-in-out infinite alternate; }
+.contact-message-float { transform-box:fill-box; transform-origin:center; animation:contact-message-drift 6.5s ease-in-out infinite alternate; }
+.contact-stars { animation:skills-star-glow 4.2s ease-in-out infinite alternate; }
 .film-stage--profile .profile-orbit-spin { animation-duration:72s; }
 .film-stage--profile .film-frame--2, .film-stage--profile .film-frame--3 { transform:translateY(-5vh); }
 .film-stage[data-frame="3"] .profile-orbit-emerge { animation:profile-orbit-emerge 1.4s cubic-bezier(.2,.7,.2,1) forwards; }
@@ -459,6 +473,11 @@ html, body { overflow-x:clip; }
 @keyframes profile-orbit-emerge { to { opacity:1; transform:scale(1); } }
 @keyframes moon-drift { from { transform:translateY(7px); } to { transform:translateY(-9px); } }
 @keyframes education-cloud-drift { from { transform:translateX(-24px); } to { transform:translateX(24px); } }
+@keyframes skills-ring-breathe { from { transform:scale(.985); } to { transform:scale(1.015); } }
+@keyframes skills-star-glow { from { opacity:.68; } to { opacity:1; } }
+@keyframes skills-wave-drift { from { transform:translateY(-7px); } to { transform:translateY(7px); } }
+@keyframes contact-wave-shift { from { transform:translateY(4px); opacity:.62; } to { transform:translateY(-4px); opacity:.9; } }
+@keyframes contact-message-drift { from { transform:translateY(-7px); } to { transform:translateY(7px); } }
 @keyframes planet-aura-pulse { from { opacity:.14; transform:scale(.92); } to { opacity:.3; transform:scale(1.08); } }
 @media (max-width:760px) {
   #contentPanel.is-film-chapter { left:50%; width:100vw; }
@@ -493,8 +512,9 @@ html, body { overflow-x:clip; }
   .film-stage { position:relative; }
   .film-beats { display:none; }
   .film-frame { transition:none; }
-  .film-stage-grain, .profile-solar-halo, .profile-horizon-glow, .profile-horizon-drift, .profile-ripple-rings, .profile-sun-rays, .profile-sun-ring, .profile-sun-core, .profile-sun-stars, .profile-orbit-spin, .profile-orbit-emerge, .education-moon-halo, .education-moon, .work-sparkles { animation:none; }
+  .film-stage-grain, .profile-solar-halo, .profile-horizon-glow, .profile-horizon-drift, .profile-ripple-rings, .profile-sun-rays, .profile-sun-ring, .profile-sun-rings, .profile-sun-core, .profile-sun-stars, .profile-orbit-spin, .profile-orbit-emerge, .education-moon-halo, .education-moon, .work-sparkles { animation:none; }
   .education-clouds { animation:none; }
+  .skills-ring-pulse, .skills-core-glow, .skills-stars, .skills-orbit-rings, .skills-waveform, .skills-gold-wave, .skills-core-pulse, .contact-glow-pulse, .contact-orbit-rings, .contact-waveform, .contact-message-float, .contact-signal-point, .contact-stars { animation:none; }
   .work-stem, .work-leaf, .work-petal-layer, .work-center, .work-bud { animation:none; }
   .work-leaf, .work-petal-layer, .work-center { transform:none; opacity:1; }
   .work-bud { transform:scale(.22); opacity:0; }
