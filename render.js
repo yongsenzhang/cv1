@@ -54,11 +54,12 @@ function renderPortfolioImageButton(project, image, className, imageIndex, ariaL
   const hasGallery = Array.isArray(project.images);
   const preview = hasGallery ? image.preview : `assets/portfolio/previews/portfolio-${String(project.finalPage).padStart(2, '0')}.jpg`;
   const alt = hasGallery ? image.alt : `${project.title} — ${project.detail}`;
+  const fetchPriority = loading === 'eager' ? 'high' : 'auto';
   const dataAttributes = hasGallery
     ? `data-gallery="${project.gallery}" data-gallery-index="${imageIndex}" data-gallery-title="${project.title}" data-preview="${image.preview}" data-full="${image.full}" data-download-name="${image.downloadName}"`
     : `data-image="${project.finalPage - 1}"`;
   return `<button class="portfolio-thumb ${className}" type="button" ${dataAttributes} aria-label="${ariaLabel}">
-    <img src="${preview}" alt="${alt}" loading="${loading}" decoding="async">
+    <img src="${preview}" alt="${alt}" loading="${loading}" fetchpriority="${fetchPriority}" decoding="async">
     <span>${buttonText}</span>
   </button>`;
 }
