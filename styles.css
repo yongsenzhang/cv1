@@ -360,16 +360,24 @@ html, body { overflow-x:clip; }
 .profile-solar-halo, .profile-horizon-glow { transform-box:fill-box; transform-origin:center; animation:solar-halo-breathe 5s ease-in-out infinite alternate; }
 .profile-horizon-drift { transform-box:view-box; animation:horizon-drift 18s ease-in-out infinite alternate; }
 .profile-ripple-rings { transform-box:view-box; transform-origin:50% 50%; animation:solar-rays-turn 90s linear infinite reverse; }
+.profile-sun-rays { transform-box:view-box; transform-origin:50% 50.7%; animation:solar-rays-turn 72s linear infinite; }
+.profile-sun-core { transform-box:fill-box; transform-origin:center; animation:solar-halo-breathe 4.5s ease-in-out infinite alternate; }
+.profile-sun-stars { animation:sun-stars-twinkle 3s ease-in-out infinite alternate; }
 .profile-disc-spin { transform-box:view-box; transform-origin:50% 50.7%; animation:profile-record-turn 40s linear infinite; }
+.profile-disc-transition { transform-box:view-box; transform-origin:50% 50.7%; opacity:.2; transform:scale(.3); }
+.film-stage--profile .film-frame--2, .film-stage--profile .film-frame--3 { transform:translateY(-5vh); }
+.film-stage[data-frame="3"] .profile-disc-transition { animation:profile-disc-emerge 1.4s cubic-bezier(.2,.7,.2,1) forwards; }
 .education-moon-halo { transform-box:fill-box; transform-origin:center; animation:solar-halo-breathe 5.5s ease-in-out infinite alternate; }
 .education-moon { animation:moon-drift 7s ease-in-out infinite alternate; }
 .work-flower-spin { transform-box:view-box; transform-origin:50% 54%; animation:flower-fan-turn 34s linear infinite; }
 .film-stage--research [data-orbit-planet] > circle:first-child { transform-box:fill-box; transform-origin:center; animation:planet-aura-pulse 4.8s ease-in-out infinite alternate; }
 @keyframes film-grain-flow { 0%,100% { background-position:0 0; opacity:.08; } 50% { background-position:75px -60px; opacity:.14; } }
 @keyframes solar-halo-breathe { from { opacity:.78; transform:scale(.97); } to { opacity:1; transform:scale(1.045); } }
+@keyframes sun-stars-twinkle { from { opacity:.35; } to { opacity:.95; } }
 @keyframes horizon-drift { from { transform:translateX(-7px); } to { transform:translateX(7px); } }
 @keyframes solar-rays-turn { to { transform:rotate(360deg); } }
 @keyframes profile-record-turn { to { transform:rotate(360deg); } }
+@keyframes profile-disc-emerge { to { opacity:1; transform:scale(1); } }
 @keyframes moon-drift { from { transform:translateY(7px); } to { transform:translateY(-9px); } }
 @keyframes flower-fan-turn { to { transform:rotate(360deg); } }
 @keyframes planet-aura-pulse { from { opacity:.14; transform:scale(.92); } to { opacity:.3; transform:scale(1.08); } }
@@ -397,7 +405,7 @@ html, body { overflow-x:clip; }
   .film-stage { position:relative; }
   .film-beats { display:none; }
   .film-frame { transition:none; }
-  .film-stage-grain, .profile-solar-halo, .profile-horizon-glow, .profile-horizon-drift, .profile-ripple-rings, .profile-disc-spin, .education-moon-halo, .education-moon, .work-flower-spin, .film-stage--research [data-orbit-planet] > circle:first-child { animation:none; }
+  .film-stage-grain, .profile-solar-halo, .profile-horizon-glow, .profile-horizon-drift, .profile-ripple-rings, .profile-sun-rays, .profile-sun-core, .profile-sun-stars, .profile-disc-spin, .profile-disc-transition, .education-moon-halo, .education-moon, .work-flower-spin, .film-stage--research [data-orbit-planet] > circle:first-child { animation:none; }
   .film-stage[data-frame] .film-frame { opacity:0; }
   .film-stage[data-frame] .film-frame--0 { opacity:1; }
   .portfolio-project-frame { display:none; }
