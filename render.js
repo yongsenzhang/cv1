@@ -137,34 +137,98 @@ function renderFilmArtwork(kind) {
     <g class="film-frame film-frame--2"><rect width="1440" height="900" fill="url(#educationSky)"/><circle cx="1134" cy="206" r="88" fill="#fff0b7" opacity=".72"/><path d="M0 744Q347 617 720 733t720 0V900H0Z" fill="#51404d"/><path d="M720 688Q529 537 339 439q20 189 68 247 160-17 313 78Z" fill="url(#educationPage)" stroke="#fff4d2" stroke-width="5"/><path d="M720 688Q911 537 1101 439q-20 189-68 247-160-17-313 78Z" fill="url(#educationPage)" stroke="#fff4d2" stroke-width="5"/><path d="M720 688v72" stroke="#41546a" stroke-width="13"/><path d="M378 467q160 30 330 145m-318-111q154 29 318 140m-311-107q151 27 304 135m344-53q151-95 315-121m-312 156q155-95 305-119" fill="none" stroke="#9b9686" stroke-opacity=".52" stroke-width="3"/><path d="M357 440q176 32 363 164m364-164q-176 33-364 164" fill="none" stroke="url(#educationGold)" stroke-width="6"/><path d="M720 693q-22-17-44 0t-44 0m88 0q25-16 50 0t50 0" fill="none" stroke="#bd9650" stroke-width="3"/></g>
     <g class="film-frame film-frame--3"><rect width="1440" height="900" fill="url(#educationSky)"/><circle cx="1134" cy="206" r="88" fill="#fff0b7" opacity=".68"/><path d="M0 738Q344 611 720 729t720-1V900H0Z" fill="#51404d"/><path d="M720 643Q544 539 370 495q150 6 350 82 204-76 350-82-176 45-350 150Z" fill="url(#educationPage)" stroke="#fff3cd" stroke-width="5"/><path d="M720 644Q538 558 370 538m350 106q184-86 350-106" fill="none" stroke="#c09a55" stroke-width="5"/><path d="M720 644v112" stroke="#41546a" stroke-width="12"/><path d="M422 543q130 9 250 64m-230-36q120 11 230 61m113-24q126-50 230-61m-220 85q110-46 206-54" fill="none" stroke="#9f9989" stroke-opacity=".52" stroke-width="3"/><path d="M720 645v-127" stroke="#d5ac56" stroke-width="6"/><path d="M722 520q16 13 0 30" fill="none" stroke="#b57965" stroke-width="5"/></g>`;
   const planetPalette = [
-    { light: '#fff2bf', mid: '#ef9d57', dark: '#7c3d5a', label: 'CRYSTAL / FORM', tilt: -28, size: 1.02, rings: true },
-    { light: '#effbd6', mid: '#7fbd88', dark: '#356a75', label: 'CRYSTAL / SURFACE', tilt: 12, size: .9, rings: false },
-    { light: '#fff0d3', mid: '#e8a56c', dark: '#9b5262', label: 'CRYSTAL / GARMENT', tilt: 37, size: 1.12, rings: true },
-    { light: '#f5e5ff', mid: '#a990d5', dark: '#514d93', label: 'GUANGFU / SILHOUETTE', tilt: -8, size: .94, rings: false },
-    { light: '#fff0c2', mid: '#e0b64f', dark: '#8c6250', label: 'GUANGFU / TEXTILE', tilt: 24, size: 1.08, rings: true },
-    { light: '#e8f6ff', mid: '#69a9ca', dark: '#344c83', label: 'CONTEMPORARY / FORM', tilt: -42, size: .96, rings: false }
+    { pale: '#efe8c6', accent: '#92aa96', label: 'CRYSTAL / FORM', tilt: -18, size: 1.02, rings: true },
+    { pale: '#f1dcc2', accent: '#b09b78', label: 'GUANGFU / STUDY', tilt: 12, size: .96, rings: false }
   ];
-  const planetSurfaces = [
-    `<path d="M-118-92-31-132 40-74 13 8-85 28-139-20Z M40-74 113-44 133 32 54 94 13 8Z" fill="currentColor" fill-opacity=".26" stroke="#fff5dc" stroke-opacity=".52" stroke-width="3"/><path d="m-31-132 44 140m100-52L54 94" fill="none" stroke="#fff5dc" stroke-opacity=".38" stroke-width="3"/>`,
-    `<path d="M-148-48q73-52 147-4t152-12M-150 32q79-38 153 2t150-7M-120 94q75-30 137 0t130-1" fill="none" stroke="#fff8d8" stroke-opacity=".48" stroke-width="12"/><path d="M-74-126q35 49 17 95m82 66q-17 42-5 80" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="4"/>`,
-    `<g fill="#603a57" fill-opacity=".42" stroke="#ffe8c8" stroke-opacity=".48" stroke-width="3"><circle cx="-69" cy="-72" r="25"/><circle cx="53" cy="-24" r="38"/><circle cx="-25" cy="72" r="18"/><circle cx="104" cy="87" r="23"/></g><g fill="none" stroke="#fff0d1" stroke-opacity=".36" stroke-width="4"><circle cx="-69" cy="-72" r="15"/><circle cx="53" cy="-24" r="24"/></g>`,
-    `<path d="M-154-62q70-42 146 5t166-18M-154 26q76-32 146 9t164-12" fill="none" stroke="#f7eaff" stroke-opacity=".55" stroke-width="18"/><path d="M-95 108q55-65 115-27t114-34" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="7"/>`,
-    `<path d="M-159-43q76-44 153-2t157-17M-152 47q71-38 148 2t157-9" fill="none" stroke="#fff5d5" stroke-opacity=".52" stroke-width="11"/><path d="M-130-105 118 105M-137 14 9 136" fill="none" stroke="#fff5d5" stroke-opacity=".28" stroke-width="3"/>`,
-    `<path d="M-122-63q55-63 121-20 41 27 88-10 34-28 78 7-25 64-91 74-43 7-58 52-49 57-122 17-44-30-72-9-24-54 56-111Z" fill="#d2e8c1" fill-opacity=".48"/><path d="M-94 95q54-35 106-4t96-19" fill="none" stroke="#f1fbff" stroke-opacity=".5" stroke-width="9"/>`
-  ];
-  const planetDefs = [];
-  const planetMarkup = Array.from({ length: 10 }, (_, planetPosition) => {
-    const position = planetPosition - 2;
-    const planet = planetPalette[(position + planetPalette.length * 2) % planetPalette.length];
-    planetDefs.push(`<radialGradient id="planetGradient${planetPosition}" cx=".34" cy=".24" r=".82"><stop stop-color="${planet.light}"/><stop offset=".26" stop-color="${planet.mid}"/><stop offset="1" stop-color="${planet.dark}"/></radialGradient><clipPath id="planetClip${planetPosition}"><circle r="138"/></clipPath>`);
+  const planetDefs = `
+    <clipPath id="planetClip0"><circle r="138"/></clipPath>
+    <clipPath id="planetClip1"><circle r="138"/></clipPath>
+    <filter id="planetToneRose" x="-10%" y="-10%" width="120%" height="120%">
+      <feColorMatrix type="matrix" values=".72 0 0 0 .12  0 .82 0 0 .04  0 0 .72 0 .08  0 0 0 1 0"/>
+      <feComponentTransfer><feFuncS type="linear" slope=".88" intercept=".08"/></feComponentTransfer>
+    </filter>
+    <pattern id="planetImage0" patternUnits="userSpaceOnUse" width="276" height="276" x="-138" y="-138">
+      <image href="assets/planets/01-riso-earth.png" x="-12" y="-34" width="300" height="375" preserveAspectRatio="xMidYMid slice"/>
+    </pattern>
+    <pattern id="planetImage1" patternUnits="userSpaceOnUse" width="276" height="276" x="-138" y="-138">
+      <image href="assets/planets/01-riso-earth.png" x="-12" y="-34" width="300" height="375" preserveAspectRatio="xMidYMid slice" filter="url(#planetToneRose)"/>
+    </pattern>
+  `;
+  const planetMarkup = Array.from({ length: 2 }, (_, planetPosition) => {
+    const position = planetPosition;
+    const planet = planetPalette[planetPosition % planetPalette.length];
     const ring = planet.rings
-      ? `<ellipse rx="184" ry="42" transform="rotate(${planet.tilt})" fill="none" stroke="${planet.light}" stroke-opacity=".68" stroke-width="4"/><ellipse rx="198" ry="50" transform="rotate(${planet.tilt + 5})" fill="none" stroke="${planet.mid}" stroke-opacity=".38" stroke-width="2"/>`
+      ? `<ellipse rx="184" ry="46" transform="rotate(${planet.tilt})" fill="none" stroke="${planet.pale}" stroke-opacity=".72" stroke-width="3"/><ellipse rx="198" ry="54" transform="rotate(${planet.tilt + 6})" fill="none" stroke="${planet.accent}" stroke-opacity=".34" stroke-width="1.5"/>`
       : '';
-    const surface = planetSurfaces[planetPalette.indexOf(planet)];
-    return `<g data-orbit-planet="${planetPosition}" data-orbit-position="${position}" data-orbit-angle="${planet.tilt}" data-orbit-scale="${planet.size}" transform="translate(0 420)"><circle r="205" fill="${planet.mid}" opacity=".22" filter="url(#researchAura)"/>${ring}<circle r="138" fill="url(#planetGradient${planetPosition})" stroke="${planet.light}" stroke-opacity=".84" stroke-width="3"/><g clip-path="url(#planetClip${planetPosition})">${surface}<circle r="138" fill="#fff" opacity=".34" filter="url(#planetGrain)"/></g><path d="M-80-86q38-39 77-31" fill="none" stroke="#fff9df" stroke-opacity=".78" stroke-width="9" stroke-linecap="round"/><text data-orbit-label y="190" text-anchor="middle" fill="#fff2de" font-family="DM Mono, monospace" font-size="12" letter-spacing="2">${planet.label}</text></g>`;
+    return `<g data-orbit-planet="${planetPosition}" data-orbit-position="${position}" data-orbit-angle="${planet.tilt}" data-orbit-scale="${planet.size}" transform="translate(0 420)">
+      <circle r="205" fill="${planet.accent}" opacity=".10" filter="url(#researchAura)"/>
+      ${ring}
+      <circle r="138" fill="url(#planetImage${planetPosition})" stroke="${planet.pale}" stroke-opacity=".92" stroke-width="3"/>
+      <g clip-path="url(#planetClip${planetPosition})">
+        <circle r="138" fill="#fff0c6" opacity=".035" filter="url(#planetGrain)"/>
+      </g>
+      <text data-orbit-label y="188" text-anchor="middle" fill="#f3edcf" font-family="DM Mono, monospace" font-size="11" letter-spacing="2">${planet.label}</text>
+    </g>`;
   }).join('');
-  artwork.research = `<defs><linearGradient id="researchSky" x2="0" y2="1"><stop stop-color="#131126"/><stop offset=".58" stop-color="#322047"/><stop offset="1" stop-color="#171322"/></linearGradient><radialGradient id="researchNebula"><stop stop-color="#bb6d9d" stop-opacity=".36"/><stop offset=".55" stop-color="#87619e" stop-opacity=".15"/><stop offset="1" stop-color="#131126" stop-opacity="0"/></radialGradient><filter id="researchAura" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="30"/></filter><filter id="planetGrain" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".84" numOctaves="2" seed="12" result="noise"/><feColorMatrix in="noise" type="saturate" values="0" result="mono"/><feComponentTransfer in="mono" result="grain"><feFuncA type="table" tableValues="0 .68"/></feComponentTransfer><feBlend in="SourceGraphic" in2="grain" mode="soft-light"/></filter>${planetDefs.join('')}</defs><rect width="1440" height="900" fill="url(#researchSky)"/><ellipse cx="720" cy="405" rx="820" ry="480" fill="url(#researchNebula)"/><path d="M-570 720Q720 -105 2010 720" fill="none" stroke="#f0c77d" stroke-opacity=".18" stroke-width="2"/><path d="M-480 695Q720 -18 1920 695" fill="none" stroke="#b8d5e0" stroke-opacity=".14" stroke-width="1"/><g fill="#fff0cc" opacity=".66"><circle cx="145" cy="190" r="2"/><circle cx="313" cy="345" r="3"/><circle cx="1080" cy="158" r="2"/><circle cx="1282" cy="315" r="3"/><circle cx="1018" cy="705" r="2"/><circle cx="382" cy="742" r="2"/><circle cx="861" cy="227" r="2"/><circle cx="1166" cy="588" r="2"/></g><g fill="none" stroke="#f0c77d" stroke-opacity=".22"><path d="M0 720Q720 250 1440 720" stroke-width="2"/><path d="M0 740Q720 300 1440 740" stroke-width="1"/></g>${planetMarkup}`;
-  artwork.work = artwork.research;
+  artwork.research = `<defs>
+      <linearGradient id="researchSky" x2="0" y2="1">
+        <stop stop-color="#17152f"/>
+        <stop offset=".58" stop-color="#29234a"/>
+        <stop offset="1" stop-color="#11182c"/>
+      </linearGradient>
+      <linearGradient id="researchMilky" x1="0" y1="1" x2="1" y2="0">
+        <stop stop-color="#b9b6dc" stop-opacity=".04"/>
+        <stop offset=".48" stop-color="#e9dfb6" stop-opacity=".10"/>
+        <stop offset="1" stop-color="#86aeb0" stop-opacity=".04"/>
+      </linearGradient>
+      <filter id="researchAura" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="22"/></filter>
+      <filter id="planetGrain" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="2" seed="21" result="noise"/>
+        <feColorMatrix in="noise" type="saturate" values="0" result="mono"/>
+        <feComponentTransfer in="mono" result="soft"><feFuncA type="table" tableValues="0 .12"/></feComponentTransfer>
+        <feBlend in="SourceGraphic" in2="soft" mode="soft-light"/>
+      </filter>
+      ${planetDefs}
+    </defs>
+    <rect width="1440" height="900" fill="url(#researchSky)"/>
+    <ellipse cx="720" cy="450" rx="820" ry="430" fill="url(#researchMilky)"/>
+    <path d="M-520 730Q720 -80 1960 730" fill="none" stroke="#efe8c2" stroke-opacity=".13" stroke-width="2"/>
+    <path d="M-430 700Q720 -10 1870 700" fill="none" stroke="#b2c7b5" stroke-opacity=".10" stroke-width="1.5"/>
+    <g fill="#f2edcf" opacity=".55">
+      <circle cx="145" cy="190" r="2"/><circle cx="313" cy="345" r="2"/>
+      <circle cx="1080" cy="158" r="2"/><circle cx="1282" cy="315" r="2"/>
+      <circle cx="1018" cy="705" r="2"/><circle cx="382" cy="742" r="2"/>
+    </g>
+    ${planetMarkup}`;
+  artwork.work = `<defs>
+      <radialGradient id="flowerGlow"><stop stop-color="#ffd7df" stop-opacity=".74"/><stop offset=".42" stop-color="#c95e88" stop-opacity=".24"/><stop offset="1" stop-color="#171018" stop-opacity="0"/></radialGradient>
+      <linearGradient id="flowerPetal" x2=".2" y2="1"><stop stop-color="#fff2e8"/><stop offset=".38" stop-color="#f59db8"/><stop offset=".78" stop-color="#c85880"/><stop offset="1" stop-color="#7e315d"/></linearGradient>
+      <linearGradient id="flowerBud" x2=".1" y2="1"><stop stop-color="#f8d4cf"/><stop offset=".55" stop-color="#bd5478"/><stop offset="1" stop-color="#5d294d"/></linearGradient>
+      <filter id="flowerShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+    </defs>
+    <rect width="1440" height="900" fill="#171018"/>
+    <ellipse cx="720" cy="452" rx="520" ry="380" fill="url(#flowerGlow)" filter="url(#flowerShadow)"/>
+    <g class="work-bloom" transform="translate(720 430)">
+      <ellipse cx="0" cy="170" rx="188" ry="42" fill="#09070b" opacity=".44"/>
+      <g class="work-petals">
+        ${Array.from({length:6},(_,i)=>`<path d="M0 26C-96 -18 -118 -184 0 -282C118 -184 96 -18 0 26Z" fill="url(#flowerPetal)" stroke="#ffd8e2" stroke-opacity=".48" stroke-width="4" transform="rotate(${i*60})"/>`).join('')}
+      </g>
+      <circle r="82" fill="url(#flowerBud)" stroke="#ffd3df" stroke-opacity=".72" stroke-width="5"/>
+      <g fill="#f1b1bd" stroke="#ffe1de" stroke-opacity=".74" stroke-width="3">
+        <ellipse cx="-42" cy="-18" rx="18" ry="32" transform="rotate(-28)"/>
+        <ellipse cx="42" cy="-18" rx="18" ry="32" transform="rotate(28)"/>
+        <ellipse cx="-42" cy="35" rx="18" ry="32" transform="rotate(28)"/>
+        <ellipse cx="42" cy="35" rx="18" ry="32" transform="rotate(-28)"/>
+        <circle r="24" fill="#f6d38e"/>
+      </g>
+      <g fill="#fff0b2">
+        ${Array.from({length:18},(_,i)=>{const a=i*20*Math.PI/180; const r=58+(i%3)*8; return `<circle cx="${Math.cos(a)*r}" cy="${Math.sin(a)*r}" r="5"/>`;}).join('')}
+      </g>
+      <path d="M0 110C-5 410 22 520 70 610" fill="none" stroke="#9e9b73" stroke-width="22" stroke-linecap="round"/>
+      <path d="M28 440Q-75 360-151 424Q-86 502 24 476" fill="#7d8061" stroke="#c0b78a" stroke-opacity=".42" stroke-width="4"/>
+      <path d="M44 510Q145 424 222 488Q161 570 50 550" fill="#6d7358" stroke="#c0b78a" stroke-opacity=".42" stroke-width="4"/>
+    </g>
+    ${Array.from({length:6},(_,i)=>`<g class="work-frame-ring" transform="rotate(${i*60} 720 430)" opacity="${i===0?1:.22}"><ellipse cx="720" cy="430" rx="370" ry="218" fill="none" stroke="#f4b1c6" stroke-opacity=".34" stroke-width="2"/></g>`).join('')}`;
   artwork.portfolio = `<defs><radialGradient id="portfolioGlow"><stop stop-color="#e7a772" stop-opacity=".3"/><stop offset=".56" stop-color="#91506f" stop-opacity=".22"/><stop offset="1" stop-color="#201320" stop-opacity="0"/></radialGradient></defs><g class="film-frame film-frame--0"><rect width="1440" height="900" fill="#211522"/><ellipse cx="720" cy="430" rx="830" ry="480" fill="url(#portfolioGlow)"/><ellipse cx="720" cy="440" rx="520" ry="290" fill="none" stroke="#e4c990" stroke-opacity=".22" stroke-width="2"/><ellipse cx="720" cy="440" rx="610" ry="340" fill="none" stroke="#d98ea6" stroke-opacity=".16" stroke-width="1"/></g><g class="film-frame film-frame--1"><rect width="1440" height="900" fill="#211522"/><ellipse cx="720" cy="430" rx="830" ry="480" fill="url(#portfolioGlow)"/><ellipse cx="720" cy="440" rx="520" ry="290" fill="none" stroke="#d98ea6" stroke-opacity=".22" stroke-width="2"/><ellipse cx="720" cy="440" rx="610" ry="340" fill="none" stroke="#e4c990" stroke-opacity=".16" stroke-width="1"/></g><g class="film-frame film-frame--2"><rect width="1440" height="900" fill="#211522"/><ellipse cx="720" cy="430" rx="830" ry="480" fill="url(#portfolioGlow)"/><ellipse cx="720" cy="440" rx="520" ry="290" fill="none" stroke="#e4c990" stroke-opacity=".22" stroke-width="2"/><ellipse cx="720" cy="440" rx="610" ry="340" fill="none" stroke="#d98ea6" stroke-opacity=".16" stroke-width="1"/></g><g class="film-frame film-frame--3"><rect width="1440" height="900" fill="#211522"/><ellipse cx="720" cy="430" rx="830" ry="480" fill="url(#portfolioGlow)"/><ellipse cx="720" cy="440" rx="520" ry="290" fill="none" stroke="#d98ea6" stroke-opacity=".22" stroke-width="2"/><ellipse cx="720" cy="440" rx="610" ry="340" fill="none" stroke="#e4c990" stroke-opacity=".16" stroke-width="1"/></g><g class="film-frame film-frame--4"><rect width="1440" height="900" fill="#211522"/><ellipse cx="720" cy="430" rx="830" ry="480" fill="url(#portfolioGlow)"/><ellipse cx="720" cy="440" rx="520" ry="290" fill="none" stroke="#e4c990" stroke-opacity=".22" stroke-width="2"/><ellipse cx="720" cy="440" rx="610" ry="340" fill="none" stroke="#d98ea6" stroke-opacity=".16" stroke-width="1"/></g><g class="film-frame film-frame--5"><rect width="1440" height="900" fill="#211522"/><ellipse cx="720" cy="430" rx="830" ry="480" fill="url(#portfolioGlow)"/><ellipse cx="720" cy="440" rx="520" ry="290" fill="none" stroke="#d98ea6" stroke-opacity=".22" stroke-width="2"/><ellipse cx="720" cy="440" rx="610" ry="340" fill="none" stroke="#e4c990" stroke-opacity=".16" stroke-width="1"/></g>`;
   artwork.contact = `<defs><radialGradient id="contactGlow"><stop stop-color="#f5d399" stop-opacity=".74"/><stop offset=".33" stop-color="#ac6bb8" stop-opacity=".34"/><stop offset="1" stop-color="#21142b" stop-opacity="0"/></radialGradient></defs><g class="film-frame film-frame--0"><rect width="1440" height="900" fill="#21142b"/><ellipse cx="720" cy="444" rx="680" ry="410" fill="url(#contactGlow)"/><path d="M0 606Q330 412 720 588t720-2" fill="none" stroke="#bd92d4" stroke-opacity=".42" stroke-width="3"/><path d="M0 646Q340 474 720 627t720-3" fill="none" stroke="#f0d091" stroke-opacity=".46" stroke-width="2"/><circle cx="720" cy="428" r="14" fill="#ffe5a8"/><g fill="#eddbff"><circle cx="274" cy="226" r="3"/><circle cx="1050" cy="188" r="2"/><circle cx="1234" cy="374" r="3"/><circle cx="381" cy="706" r="2"/></g></g><g class="film-frame film-frame--1"><rect width="1440" height="900" fill="#21142b"/><ellipse cx="720" cy="410" rx="790" ry="490" fill="url(#contactGlow)"/><circle cx="720" cy="430" r="285" fill="none" stroke="#dfb6ed" stroke-opacity=".42" stroke-width="3"/><circle cx="720" cy="430" r="226" fill="none" stroke="#f0d091" stroke-opacity=".68" stroke-width="3"/><path d="M520 412Q720 250 920 412V635Q720 494 520 635Z" fill="#573e70" stroke="#e6c6ec" stroke-opacity=".82" stroke-width="4"/><path d="M520 412 720 578l200-166M720 578v206" fill="none" stroke="#f0d091" stroke-width="4"/><circle cx="720" cy="430" r="18" fill="#fff1c8"/><g fill="#efdfff" opacity=".8"><circle cx="300" cy="270" r="3"/><circle cx="1110" cy="230" r="2"/><circle cx="1040" cy="677" r="3"/><circle cx="392" cy="686" r="2"/></g></g>`;
   artwork.profile = `<defs>
@@ -221,7 +285,7 @@ const filmCaptions = {
   profile: ['Visual design, culture and technology.', '从服装设计出发，连接空间、品牌与数字视觉。', '30+ commercial visual packages', 'Hong Kong · Shenzhen'],
   education: ['2019—2023 / 五邑大学', '服装与服饰设计 · 艺术学学士', '2026— / 岭南大学 · 香港', '艺术科技与商业理学 · 硕士'],
   work: ['迪士尼幻想工程 · 创意实践', '中昇设计院 · 方案设计', '电商视觉 · 独立项目', '河源普泰 · 宣传设计', 'TNT · 展览策划', '小红书 · 内容创作'],
-  research: ['CRYSTAL / FORM STUDY', 'CRYSTAL / TEXTILE EXPERIMENT', 'CRYSTAL / GARMENT OUTCOME', 'GUANGFU / SILHOUETTE', 'GUANGFU / TEXTILE LANGUAGE', 'CONTEMPORARY / FORM'],
+  research: ['CRYSTAL / MATERIAL PRACTICE', 'GUANGFU / CULTURAL TRANSLATION'],
   portfolio: [],
   skills: ['LANGUAGES / 普通话 · 粤语 · English', 'VISUAL / Photoshop · Illustrator · Procreate', '3D / Nomad · SketchUp · Clo3D · 富怡 CAD', 'VIDEO / Premiere Pro · 剪映 · Office · Keynote · Canva'],
   contact: ['OPEN CHANNEL / 联系方式', '留下一个信号，让想法有机会继续生长。']

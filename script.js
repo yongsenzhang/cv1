@@ -135,8 +135,9 @@ function updateFilmFrame() {
 	});
 
 	if (stage.classList.contains('film-stage--research') || stage.classList.contains('film-stage--work')) {
-		const planetIndex = progress * 5;
-		stage.querySelectorAll('[data-orbit-planet]').forEach(planet => {
+		const planets = [...stage.querySelectorAll('[data-orbit-planet]')];
+		const planetIndex = planets.length > 1 ? progress * (planets.length - 1) : 0;
+		planets.forEach(planet => {
 			const index = Number(planet.dataset.orbitPosition);
 			const distance = index - planetIndex;
 			const x = 720 + distance * 390;
