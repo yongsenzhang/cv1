@@ -134,7 +134,7 @@ function updateFilmFrame() {
 		projectFrame.toggleAttribute('inert', inactive);
 	});
 
-	if (stage.classList.contains('film-stage--research')) {
+	if (stage.classList.contains('film-stage--research') || stage.classList.contains('film-stage--work')) {
 		const planetIndex = progress * 5;
 		stage.querySelectorAll('[data-orbit-planet]').forEach(planet => {
 			const index = Number(planet.dataset.orbitPosition);
