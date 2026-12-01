@@ -164,7 +164,18 @@ function scrollToChapterStart() {
 function loadTrack(index, shouldPlay = false) { activeTrack = index; elapsed = 0; const track = tracks[index]; document.querySelector('#trackNumber').textContent = `TRACK ${String(index + 1).padStart(2, '0')} / ${String(tracks.length).padStart(2, '0')}`; document.querySelector('#trackTitle').textContent = track.title; document.querySelector('#trackSubtitle').textContent = track.subtitle; document.querySelector('#panelCode').textContent = track.code; document.querySelector('#panelType').textContent = track.type; contentPanel.classList.toggle('is-film-chapter', index < 7); panelContent.classList.remove('is-switching'); void panelContent.offsetWidth; panelContent.innerHTML = renderTrackContent(track, profile, index); panelContent.classList.add('is-switching'); watchChapterReveals(); queueFilmFrame(); document.querySelectorAll('.track').forEach((button, i) => button.classList.toggle('active', i === index)); paintProgress(); if (shouldPlay) playTrackCue(index); setPlaying(shouldPlay); }
 let lightboxImageIndex = 0;
 let lightboxOpener = null;
+let lightboxGallery = null;
 function showPortfolioImage(index) {
+	if (lightboxGallery) {
+		lightboxImageIndex = (index + lightboxGallery.length) % lightboxGallery.length;
+		const image = lightboxGallery[lightboxImageIndex];
+		lightboxImage.src = image.preview;
+		lightboxImage.alt = image.alt;
+		lightboxIndex.textContent = `${image.title} / ${String(lightboxImageIndex + 1).padStart(2, '0')} of ${String(lightboxGallery.length).padStart(2, '0')}`;
+		lightboxDownload.href = image.full;
+		lightboxDownload.download = image.downloadName;
+		return;
+	}
 	lightboxImageIndex = (index + 20) % 20;
 	const filename = `portfolio-${String(lightboxImageIndex + 1).padStart(2, '0')}`;
 	lightboxImage.src = `assets/portfolio/previews/${filename}.jpg`;
@@ -173,8 +184,38 @@ function showPortfolioImage(index) {
 	lightboxDownload.href = `assets/portfolio/${filename}.png`;
 	lightboxDownload.download = `${filename}.png`;
 }
-function openPortfolioImage(index, opener) { lightboxOpener = opener; showPortfolioImage(index); lightbox.removeAttribute('inert'); lightbox.classList.add('open'); lightbox.setAttribute('aria-hidden', 'false'); document.body.classList.add('lightbox-open'); lightboxClose.focus(); }
-function closePortfolioImage() { if (lightboxOpener?.isConnected) lightboxOpener.focus(); else tracklist.querySelector('.track.active')?.focus(); lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden', 'true'); lightbox.setAttribute('inert', ''); document.body.classList.remove('lightbox-open'); lightboxOpener = null; }
+function openPortfolioImage(index, opener) {
+	lightboxOpener = opener;
+	if (opener.dataset.gallery) {
+		const imagesByIndex = new Map();
+		panelContent.querySelectorAll('.portfolio-thumb[data-gallery]').forEach(button => {
+			if (button.dataset.gallery !== opener.dataset.gallery) return;
+			const imageIndex = Number(button.dataset.galleryIndex);
+			if (!imagesByIndex.has(imageIndex)) {
+				imagesByIndex.set(imageIndex, {
+					title: button.dataset.galleryTitle,
+					preview: button.dataset.preview,
+					full: button.dataset.full,
+					downloadName: button.dataset.downloadName,
+					alt: button.querySelector('img').alt
+				});
+			}
+		});
+		lightboxGallery = Array.from(imagesByIndex.entries())
+			.sort(([firstIndex], [secondIndex]) => firstIndex - secondIndex)
+			.map(([, image]) => image);
+		showPortfolioImage(Number(opener.dataset.galleryIndex));
+	} else {
+		lightboxGallery = null;
+		showPortfolioImage(index);
+	}
+	lightbox.removeAttribute('inert');
+	lightbox.classList.add('open');
+	lightbox.setAttribute('aria-hidden', 'false');
+	document.body.classList.add('lightbox-open');
+	lightboxClose.focus();
+}
+function closePortfolioImage() { if (lightboxOpener?.isConnected) lightboxOpener.focus(); else tracklist.querySelector('.track.active')?.focus(); lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden', 'true'); lightbox.setAttribute('inert', ''); document.body.classList.remove('lightbox-open'); lightboxOpener = null; lightboxGallery = null; }
 playMain.addEventListener('click', () => setPlaying(!isPlaying));
 tracklist.addEventListener('click', event => { const button = event.target.closest('.track'); if (button) { loadTrack(Number(button.dataset.track), true); scrollToChapterStart(); } });
 window.addEventListener('scroll', queueFilmFrame, { passive: true });

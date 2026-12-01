@@ -59,7 +59,28 @@ export const resumeContent = {
         { title: 'Letter to Father — Book Form', detail: 'Artist book / Final form', finalPage: 7 },
         { title: 'Ineffective Socializing', detail: 'Sculpture / Final outcome', finalPage: 8 },
         { title: 'Folding Beijing', detail: 'Installation / Final outcome', finalPage: 16 },
-        { title: 'Hysterical Literature', detail: 'Project documentation / Final outcome', finalPage: 20 }
+        { title: 'Hysterical Literature', detail: 'Project documentation / Final outcome', finalPage: 20 },
+        {
+          title: 'Peach Blossom Spring', detail: 'Disney Competition / Storybook Illustration', gallery: 'peach-blossom-spring',
+          images: [
+            { preview: 'assets/portfolio/previews/peach-blossom-spring-01.jpg', full: 'assets/portfolio/originals/peach-blossom-spring-01.jpg', downloadName: 'peach-blossom-spring-01.jpg', alt: 'Peach Blossom Spring — illustration 1' },
+            { preview: 'assets/portfolio/previews/peach-blossom-spring-02.jpg', full: 'assets/portfolio/originals/peach-blossom-spring-02.jpg', downloadName: 'peach-blossom-spring-02.jpg', alt: 'Peach Blossom Spring — illustration 2' },
+            { preview: 'assets/portfolio/previews/peach-blossom-spring-03.jpg', full: 'assets/portfolio/originals/peach-blossom-spring-03.jpg', downloadName: 'peach-blossom-spring-03.jpg', alt: 'Peach Blossom Spring — illustration 3' },
+            { preview: 'assets/portfolio/previews/peach-blossom-spring-04.jpg', full: 'assets/portfolio/originals/peach-blossom-spring-04.jpg', downloadName: 'peach-blossom-spring-04.jpg', alt: 'Peach Blossom Spring — illustration 4' },
+            { preview: 'assets/portfolio/previews/peach-blossom-spring-05.jpg', full: 'assets/portfolio/originals/peach-blossom-spring-05.jpg', downloadName: 'peach-blossom-spring-05.jpg', alt: 'Peach Blossom Spring — illustration 5' },
+            { preview: 'assets/portfolio/previews/peach-blossom-spring-06.jpg', full: 'assets/portfolio/originals/peach-blossom-spring-06.jpg', downloadName: 'peach-blossom-spring-06.jpg', alt: 'Peach Blossom Spring — illustration 6' },
+            { preview: 'assets/portfolio/previews/peach-blossom-spring-07.jpg', full: 'assets/portfolio/originals/peach-blossom-spring-07.jpg', downloadName: 'peach-blossom-spring-07.jpg', alt: 'Peach Blossom Spring — illustration 7' },
+            { preview: 'assets/portfolio/previews/peach-blossom-spring-08.jpg', full: 'assets/portfolio/originals/peach-blossom-spring-08.jpg', downloadName: 'peach-blossom-spring-08.jpg', alt: 'Peach Blossom Spring — illustration 8' }
+          ]
+        },
+        {
+          title: '窗藏城忆', detail: 'Hong Kong Memory / Souvenir Design', gallery: 'window-city',
+          images: [
+            { preview: 'assets/portfolio/previews/window-city-01.jpg', full: 'assets/portfolio/originals/window-city-01.jpg', downloadName: 'window-city-01.jpg', alt: 'Window City — souvenir design 1' },
+            { preview: 'assets/portfolio/previews/window-city-02.jpg', full: 'assets/portfolio/originals/window-city-02.jpg', downloadName: 'window-city-02.jpg', alt: 'Window City — souvenir design 2' },
+            { preview: 'assets/portfolio/previews/window-city-03.jpg', full: 'assets/portfolio/originals/window-city-03.png', downloadName: 'window-city-03.png', alt: 'Window City — souvenir design 3' }
+          ]
+        }
       ]
     },
     {

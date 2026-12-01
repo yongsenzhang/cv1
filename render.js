@@ -50,6 +50,19 @@ function renderEntries(track, variant) {
     </article>`).join('')}</div>`;
 }
 
+function renderPortfolioImageButton(project, image, className, imageIndex, ariaLabel, loading = 'lazy', buttonText = 'OPEN / HIGH-RES ↗') {
+  const hasGallery = Array.isArray(project.images);
+  const preview = hasGallery ? image.preview : `assets/portfolio/previews/portfolio-${String(project.finalPage).padStart(2, '0')}.jpg`;
+  const alt = hasGallery ? image.alt : `${project.title} — ${project.detail}`;
+  const dataAttributes = hasGallery
+    ? `data-gallery="${project.gallery}" data-gallery-index="${imageIndex}" data-gallery-title="${project.title}" data-preview="${image.preview}" data-full="${image.full}" data-download-name="${image.downloadName}"`
+    : `data-image="${project.finalPage - 1}"`;
+  return `<button class="portfolio-thumb ${className}" type="button" ${dataAttributes} aria-label="${ariaLabel}">
+    <img src="${preview}" alt="${alt}" loading="${loading}" decoding="async">
+    <span>${buttonText}</span>
+  </button>`;
+}
+
 function renderPortfolioGallery(projects) {
   return `<div class="portfolio-gallery">${projects.map((project, index) => `
     <article class="portfolio-project" data-reveal style="--entry-index:${index}">
@@ -59,10 +72,10 @@ function renderPortfolioGallery(projects) {
         <p>${project.detail}</p>
         <span class="portfolio-project-cue">SCROLL TO CONTINUE <b>↓</b></span>
       </div>
-      <button class="portfolio-thumb" type="button" data-image="${project.finalPage - 1}" aria-label="打开 ${project.title} 的高清作品">
-        <img src="assets/portfolio/previews/portfolio-${String(project.finalPage).padStart(2, '0')}.jpg" alt="${project.title} — ${project.detail}" loading="lazy" decoding="async">
-        <span>OPEN / HIGH-RES ↗</span>
-      </button>
+      <div class="portfolio-project-media">
+        ${renderPortfolioImageButton(project, project.images?.[0], 'portfolio-project-cover', 0, `打开 ${project.title} 的高清作品`)}
+        ${project.images ? `<div class="portfolio-project-image-rail">${project.images.slice(1).map((image, imageIndex) => renderPortfolioImageButton(project, image, 'portfolio-project-image-thumb', imageIndex + 1, `打开 ${project.title} 第 ${imageIndex + 2} 张作品`)).join('')}</div>` : ''}
+      </div>
     </article>`).join('')}</div>`;
 }
 
@@ -325,10 +338,7 @@ function renderFilmChapter(track, profile, index) {
   const frameCount = captions.length;
   const projectFrames = chapterType === 'portfolio'
     ? `<div class="portfolio-project-deck">${track.projects.map((project, frameIndex) => `<figure class="portfolio-project-frame" data-project-frame="${frameIndex}" aria-hidden="${frameIndex !== 0}"${frameIndex !== 0 ? ' inert' : ''}>
-        <button class="portfolio-thumb portfolio-project-image" type="button" data-image="${project.finalPage - 1}" aria-label="预览 ${project.title} 并下载高清作品">
-          <img src="assets/portfolio/previews/portfolio-${String(project.finalPage).padStart(2, '0')}.jpg" alt="${project.title} — ${project.detail}" loading="${frameIndex === 0 ? 'eager' : 'lazy'}" decoding="async">
-          <span>OPEN PREVIEW / HIGH-RES DOWNLOAD</span>
-        </button>
+        ${renderPortfolioImageButton(project, project.images?.[0], 'portfolio-project-image', 0, `预览 ${project.title} 并下载高清作品`, frameIndex === 0 ? 'eager' : 'lazy', 'OPEN PREVIEW / HIGH-RES DOWNLOAD')}
         <figcaption><span>PROJECT ${String(frameIndex + 1).padStart(2, '0')} / FINAL OUTCOME</span><strong>${project.title}</strong><small>${project.detail}</small></figcaption>
       </figure>`).join('')}</div>`
     : '';
