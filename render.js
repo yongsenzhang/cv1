@@ -234,61 +234,66 @@ function renderFilmArtwork(kind) {
     ${crystalMarkup}
     ${mantaMarkup}
     ${sharkMarkup}`;
-  const outerFlowerPetal = 'M0 28C-35 2-104-66-100-158L-92-235Q-89-261-63-271L-10-260 0-252 10-260 63-271Q89-261 92-235L100-158C104-66 35 2 0 28Z';
-  const innerFlowerPetal = 'M0 22C-28 1-78-47-76-116L-68-180Q-65-202-44-211L-8-202 0-196 8-202 44-211Q65-202 68-180L76-116C78-47 28 1 0 22Z';
+  const outerFlowerPetal = 'M0 24C-24 6-54-39-51-96C-48-151-20-190 0-214C20-190 48-151 51-96C54-39 24 6 0 24Z';
+  const innerFlowerPetal = 'M0 18C-22 2-43-32-41-77C-39-119-18-151 0-172C18-151 39-119 41-77C43-32 22 2 0 18Z';
   artwork.work = `<defs>
-      <linearGradient id="flowerBackdrop" x2="1" y2="1"><stop stop-color="#241b2d"/><stop offset=".48" stop-color="#583b50"/><stop offset="1" stop-color="#2b2236"/></linearGradient>
-      <radialGradient id="flowerLight" cx=".48" cy=".4" r=".7"><stop stop-color="#d89aaf" stop-opacity=".22"/><stop offset="1" stop-color="#241b2d" stop-opacity="0"/></radialGradient>
-      <linearGradient id="flowerPetal" x1=".2" y1="0" x2=".82" y2=".96"><stop stop-color="#fff8d8"/><stop offset=".48" stop-color="#f4edce"/><stop offset=".78" stop-color="#c5cdd0"/><stop offset="1" stop-color="#899ba0"/></linearGradient>
-      <linearGradient id="flowerPetalInner" x1=".15" y1=".1" x2=".85" y2="1"><stop stop-color="#fff8d8"/><stop offset=".58" stop-color="#f4e9bb"/><stop offset="1" stop-color="#a9b8ba"/></linearGradient>
-      <linearGradient id="flowerBud" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#fff5cf"/><stop offset=".68" stop-color="#c6c8a4"/><stop offset="1" stop-color="#72784d"/></linearGradient>
-      <linearGradient id="flowerLeaf" x2="1" y2="1"><stop stop-color="#8f9b4d"/><stop offset=".58" stop-color="#596632"/><stop offset="1" stop-color="#343c25"/></linearGradient>
-      <radialGradient id="flowerCenter" cx=".5" cy=".38" r=".75"><stop stop-color="#cd754b"/><stop offset=".68" stop-color="#ba6541"/><stop offset="1" stop-color="#a85839"/></radialGradient>
-      <filter id="flowerPaper" x="-15%" y="-15%" width="130%" height="130%">
-        <feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="2" seed="13" result="grain"/>
-        <feColorMatrix in="grain" type="saturate" values="0" result="paperGrain"/>
-        <feComponentTransfer in="paperGrain" result="softGrain"><feFuncA type="table" tableValues=".02 .16"/></feComponentTransfer>
-        <feComposite in="softGrain" in2="SourceAlpha" operator="in" result="petalGrain"/>
-        <feBlend in="SourceGraphic" in2="petalGrain" mode="multiply"/>
-      </filter>
+      <linearGradient id="flowerBackdrop" x2="1" y2="1"><stop stop-color="#17141b"/><stop offset=".52" stop-color="#30202a"/><stop offset="1" stop-color="#19151d"/></linearGradient>
+      <radialGradient id="flowerLight" cx=".5" cy=".38" r=".72"><stop stop-color="#d66b86" stop-opacity=".2"/><stop offset=".58" stop-color="#773248" stop-opacity=".08"/><stop offset="1" stop-color="#17141b" stop-opacity="0"/></radialGradient>
+      <linearGradient id="flowerPetal" x1=".22" y1="0" x2=".82" y2=".96"><stop stop-color="#fff0df"/><stop offset=".38" stop-color="#f5c0c5"/><stop offset=".76" stop-color="#df8298"/><stop offset="1" stop-color="#a84467"/></linearGradient>
+      <linearGradient id="flowerPetalInner" x1=".15" y1=".08" x2=".85" y2="1"><stop stop-color="#fff0dc"/><stop offset=".52" stop-color="#f4a8b5"/><stop offset="1" stop-color="#c45679"/></linearGradient>
+      <linearGradient id="flowerBud" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#f8d3b3"/><stop offset=".68" stop-color="#df8791"/><stop offset="1" stop-color="#a84a65"/></linearGradient>
+      <linearGradient id="flowerLeaf" x2="1" y2="1"><stop stop-color="#9ca17a"/><stop offset=".58" stop-color="#697052"/><stop offset="1" stop-color="#373c34"/></linearGradient>
+      <radialGradient id="flowerCenter" cx=".38" cy=".3" r=".8"><stop stop-color="#ffe3a0"/><stop offset=".62" stop-color="#efbd67"/><stop offset="1" stop-color="#c87954"/></radialGradient>
     </defs>
     <rect width="1440" height="900" fill="url(#flowerBackdrop)"/>
     <rect width="1440" height="900" fill="url(#flowerLight)"/>
-    <g class="work-sparkles" fill="#eee2ae" opacity=".55">
-      <circle cx="240" cy="226" r="3"/><circle cx="1172" cy="192" r="2.5"/><circle cx="1264" cy="622" r="3"/>
-      <circle cx="356" cy="714" r="2"/><circle cx="1052" cy="740" r="2"/>
+    <g class="work-sparkles" fill="#f2c45f" opacity=".48">
+      <circle cx="240" cy="226" r="2.5"/><circle cx="1172" cy="192" r="2"/><circle cx="1264" cy="622" r="2.5"/>
+      <circle cx="356" cy="714" r="1.8"/><circle cx="1052" cy="740" r="2"/>
     </g>
-    <g class="work-bloom" transform="translate(720 414) scale(1.32)">
+    <g class="work-soil">
+      <path d="M0 662Q360 642 720 651T1440 648V900H0Z" fill="#19151a"/>
+      <path d="M0 662Q360 642 720 651T1440 648" fill="none" stroke="#ad805f" stroke-opacity=".44" stroke-width="2"/>
+      <ellipse cx="720" cy="652" rx="188" ry="15" fill="#34232a" stroke="#c49169" stroke-opacity=".34" stroke-width="2"/>
+      <path d="M560 651Q720 640 880 651" fill="none" stroke="#e0b078" stroke-opacity=".42" stroke-width="2"/>
+    </g>
+    <g class="work-buried-seed" transform="translate(720 655) rotate(-28)">
+      <ellipse rx="13" ry="7" fill="#d9a25e"/>
+      <path d="M-5-2Q1-6 7-3" fill="none" stroke="#ffe0a2" stroke-opacity=".72" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g class="work-bloom" transform="translate(720 310) scale(.8)">
       <g class="work-stem" fill="none" stroke-linecap="round">
-        <path d="M0 194C-4 267 8 350 0 438" stroke="#363e27" stroke-width="24"/>
-        <path d="M-3 205C-5 280 5 350 1 418" stroke="#a1a26a" stroke-opacity=".48" stroke-width="4"/>
+        <path d="M0 130C-4 230 8 330 0 426" stroke="#373d32" stroke-width="19"/>
+        <path d="M-3 141C-5 240 5 330 1 410" stroke="#b1aa7a" stroke-opacity=".42" stroke-width="3"/>
       </g>
       <g class="work-leaves">
-        <path class="work-leaf work-leaf--left" d="M-4 267C-88 203-177 176-248 194C-208 274-115 322-8 291Z" fill="url(#flowerLeaf)" stroke="#b5b684" stroke-opacity=".46" stroke-width="3"/>
-        <path class="work-leaf work-leaf--right" d="M4 238C78 166 171 136 244 158C208 246 113 291 7 263Z" fill="url(#flowerLeaf)" stroke="#b5b684" stroke-opacity=".46" stroke-width="3"/>
-        <path d="M-12 282Q-124 220-220 200M12 255Q126 178 216 163" fill="none" stroke="#d3d0a0" stroke-opacity=".48" stroke-width="3"/>
+        <path class="work-leaf work-leaf--left" d="M-4 267C-88 203-177 176-248 194C-208 274-115 322-8 291Z" fill="url(#flowerLeaf)" stroke="#c5bd91" stroke-opacity=".38" stroke-width="2.5"/>
+        <path class="work-leaf work-leaf--right" d="M4 238C78 166 171 136 244 158C208 246 113 291 7 263Z" fill="url(#flowerLeaf)" stroke="#c5bd91" stroke-opacity=".38" stroke-width="2.5"/>
+        <path class="work-leaf-veins" d="M-12 282Q-124 220-220 200M12 255Q126 178 216 163" fill="none" stroke="#d8cca0" stroke-opacity=".42" stroke-width="2.5"/>
       </g>
-      <g fill="#41472d" stroke="#59603b" stroke-width="3">
+      <g class="work-calyx"><g transform="scale(.45)" fill="#5b604a" stroke="#858064" stroke-width="2.5">
         <path d="M0 153C-62 138-153 103-238 109C-186 175-92 222 0 207Z"/>
         <path d="M0 153C62 138 153 103 238 109C186 175 92 222 0 207Z"/>
         <path d="M-176 133 0 209 176 133 122 232 0 259-122 232Z"/>
-      </g>
-      <g class="work-flower-rotation">
-        <g class="work-petal-layer work-petal-layer--outer" filter="url(#flowerPaper)">
-          ${Array.from({ length: 10 }, (_, i) => `<g transform="rotate(${i * 36})"><path d="${outerFlowerPetal}" transform="translate(0 6)" fill="#566047" opacity=".34"/><path d="${outerFlowerPetal}" fill="url(#flowerPetal)" stroke="#666746" stroke-opacity=".42" stroke-width="2.2"/><path d="M0 10C-2-45-3-145 0-248" fill="none" stroke="#fffbe7" stroke-opacity=".34" stroke-width="2.5" stroke-linecap="round"/></g>`).join('')}
+      </g></g>
+      <g class="work-flower-head">
+        <g class="work-petal-layer work-petal-layer--outer">
+          ${Array.from({ length: 8 }, (_, i) => `<g transform="rotate(${i * 45})"><path d="${outerFlowerPetal}" transform="translate(0 5)" fill="#672b45" opacity=".3"/><path d="${outerFlowerPetal}" fill="url(#flowerPetal)" stroke="#70384d" stroke-opacity=".5" stroke-width="2"/><path d="M0 7C-2-42-2-135 0-195" fill="none" stroke="#fff2df" stroke-opacity=".42" stroke-width="2" stroke-linecap="round"/></g>`).join('')}
         </g>
-        <g class="work-petal-layer work-petal-layer--middle" filter="url(#flowerPaper)">
-          ${Array.from({ length: 9 }, (_, i) => `<g transform="rotate(${i * 40 + 20})"><path d="${innerFlowerPetal}" transform="translate(0 5)" fill="#526047" opacity=".3"/><path d="${innerFlowerPetal}" fill="url(#flowerPetalInner)" stroke="#656648" stroke-opacity=".4" stroke-width="2"/><path d="M0 7C-2-34-3-103 0-190" fill="none" stroke="#fffbe3" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/></g>`).join('')}
+        <g class="work-petal-layer work-petal-layer--middle">
+          ${Array.from({ length: 7 }, (_, i) => `<g transform="rotate(${i * 51.43 + 25})"><path d="${innerFlowerPetal}" transform="translate(0 4)" fill="#742f4b" opacity=".25"/><path d="${innerFlowerPetal}" fill="url(#flowerPetalInner)" stroke="#793b53" stroke-opacity=".42" stroke-width="1.8"/><path d="M0 5C-2-30-2-94 0-151" fill="none" stroke="#fff0df" stroke-opacity=".36" stroke-width="1.8" stroke-linecap="round"/></g>`).join('')}
         </g>
-        <g class="work-petal-layer work-petal-layer--inner" filter="url(#flowerPaper)">
-          ${Array.from({ length: 7 }, (_, i) => `<g transform="rotate(${i * 51.43})"><path d="M0 14C-24-2-58-42-55-93L-49-139Q-46-158-29-164L0-153 29-164Q46-158 49-139L55-93C58-42 24-2 0 14Z" fill="url(#flowerPetal)" stroke="#706b4b" stroke-opacity=".38" stroke-width="1.8"/></g>`).join('')}
+        <g class="work-petal-layer work-petal-layer--inner">
+          ${Array.from({ length: 5 }, (_, i) => `<g transform="rotate(${i * 72})"><path d="M0 12C-17-1-31-28-29-59C-27-87-13-111 0-126C13-111 27-87 29-59C31-28 17-1 0 12Z" fill="url(#flowerPetal)" stroke="#8b4057" stroke-opacity=".38" stroke-width="1.5"/></g>`).join('')}
         </g>
         <g class="work-center">
-          <path d="M-3-39C11-42 25-35 33-24 42-12 40 4 34 17 26 31 12 38-2 39-18 41-33 31-38 17-44 3-38-14-30-25-22-35-12-37-3-39Z" fill="url(#flowerCenter)" stroke="#754b2f" stroke-opacity=".12" stroke-width="1.5" filter="url(#flowerPaper)"/>
+          <circle r="35" fill="#793a4d" opacity=".3" transform="translate(0 4)"/>
+          <circle r="32" fill="url(#flowerCenter)" stroke="#a85d55" stroke-opacity=".54" stroke-width="2"/>
+          <g fill="#9b574c" opacity=".58"><circle cx="-11" cy="-6" r="2.4"/><circle cx="1" cy="-13" r="2.2"/><circle cx="12" cy="-5" r="2.6"/><circle cx="-15" cy="7" r="2"/><circle cx="-3" cy="2" r="2.3"/><circle cx="9" cy="10" r="2.1"/><circle cx="2" cy="16" r="1.8"/><circle cx="18" cy="5" r="1.8"/></g>
         </g>
         <g class="work-bud">
-          <path d="M0-112C42-78 61-30 52 28Q43 89 0 105-43 89-52 28-61-30 0-112Z" fill="url(#flowerBud)" stroke="#666b46" stroke-width="4"/>
-          <path d="M-5-94C-27-48-28 13-9 68M5-94C27-48 28 13 9 68" fill="none" stroke="#fff8db" stroke-opacity=".48" stroke-width="4" stroke-linecap="round"/>
+          <path d="M0-112C42-78 61-30 52 28Q43 89 0 105-43 89-52 28-61-30 0-112Z" fill="url(#flowerBud)" stroke="#824058" stroke-opacity=".64" stroke-width="3"/>
+          <path d="M-5-94C-27-48-28 13-9 68M5-94C27-48 28 13 9 68" fill="none" stroke="#fff0dc" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
         </g>
       </g>
     </g>
@@ -419,8 +424,27 @@ function renderFilmChapter(track, profile, index) {
       <div class="film-stage film-stage--${chapterType}" data-frame="0" style="--pointer-x:50%;--pointer-y:45%">
         ${renderFilmArtwork(chapterType)}
         ${projectFrames}
+        ${chapterType === 'contact' ? `<div class="contact-model">
+          <model-viewer class="contact-model-viewer" src="assets/models/cat3d/model.glb" alt="A stylized 3D cat model" camera-controls touch-action="pan-y" interaction-prompt="none" environment-image="neutral" shadow-intensity="1.1" shadow-softness=".85" exposure="1.05" tone-mapping="neutral" camera-orbit="22deg 79deg 112%" min-camera-orbit="auto 40deg auto" max-camera-orbit="auto 140deg auto" loading="eager"></model-viewer>
+          <div class="contact-model-speech" role="img" aria-label="小猫说：hi！">hi！</div>
+          <p class="contact-model-loading" role="status" aria-live="polite">LOADING 3D MODEL / 模型加载中</p>
+          <div class="contact-model-toolbar">
+            <div class="contact-model-instructions"><span>CAT / 3D STUDY</span><small>DRAG TO ROTATE · 拖动旋转</small></div>
+            <button class="contact-model-reset" type="button" aria-label="重置猫咪模型视角" disabled>RESET VIEW <span aria-hidden="true">↺</span></button>
+          </div>
+          <a class="contact-model-download" href="assets/models/cat3d/model.glb" download>DOWNLOAD MODEL ↗</a>
+        </div>` : ''}
         <div class="film-mouse-glow" aria-hidden="true"></div>
         <div class="film-stage-grain" aria-hidden="true"></div>
+        ${chapterType === 'work' ? `<button class="work-seed-button" type="button" aria-label="点击种下种子">
+          <span class="work-seed" aria-hidden="true"></span>
+          <span class="work-seed-label"><b>PLANT THE SEED</b><small>点击种下种子</small></span>
+        </button>
+        <p class="work-seed-status" role="status" tabindex="-1" aria-live="polite" aria-hidden="true">
+          <span>SEED PLANTED</span>
+          <small>SCROLL DOWN TO GROW · 向下滑动继续生长</small>
+          <b aria-hidden="true">↓</b>
+        </p>` : ''}
         <div class="film-stage-topline"><span>CHAPTER ${String(index + 1).padStart(2, '0')} / 07</span><span>${track.type}</span></div>
         <div class="film-caption" aria-label="${track.title.split(' / ')[1]}">
           <span>${track.code} · ${track.subtitle}</span>

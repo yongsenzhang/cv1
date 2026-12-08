@@ -108,6 +108,41 @@ function watchChapterReveals() {
 	}, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
 	revealItems.forEach(item => chapterObserver.observe(item));
 }
+function setupContactModel() {
+	const container = panelContent.querySelector('.contact-model');
+	if (!container) return;
+	const model = container.querySelector('model-viewer');
+	const status = container.querySelector('.contact-model-loading');
+	const download = container.querySelector('.contact-model-download');
+	const reset = container.querySelector('.contact-model-reset');
+	let settled = false;
+	const loadingTimeout = window.setTimeout(() => {
+		if (!container.isConnected || settled) return;
+		status.textContent = customElements.get('model-viewer')
+			? 'MODEL COULD NOT LOAD / 模型加载失败'
+			: '3D VIEWER UNAVAILABLE / 查看器加载失败';
+		container.classList.add('has-error');
+	}, 20000);
+	model.addEventListener('load', () => {
+		settled = true;
+		window.clearTimeout(loadingTimeout);
+		status.textContent = 'MODEL READY / 拖动旋转';
+		container.classList.remove('has-error');
+		container.classList.add('is-loaded');
+		reset.disabled = false;
+	}, { once: true });
+	model.addEventListener('error', () => {
+		settled = true;
+		window.clearTimeout(loadingTimeout);
+		status.textContent = 'MODEL COULD NOT LOAD / 模型加载失败';
+		container.classList.add('has-error');
+	}, { once: true });
+	reset.addEventListener('click', () => {
+		model.cameraOrbit = '22deg 79deg 112%';
+		model.fieldOfView = 'auto';
+		model.jumpCameraToGoal();
+	});
+}
 function updateFilmFrame() {
 	filmFrameRequest = 0;
 	const section = panelContent.querySelector('[data-film-section]');
@@ -126,10 +161,23 @@ function updateFilmFrame() {
 		});
 	}
 	stage.style.setProperty('--scrub-progress', String(progress));
-	const zoomRange = stage.classList.contains('film-stage--work') ? 0.38 : 0.06;
+	const zoomRange = stage.classList.contains('film-stage--work') ? 0.07 : 0.06;
 	stage.style.setProperty('--scene-scale', String(1.02 + progress * zoomRange));
 	if (stage.classList.contains('film-stage--work')) {
-		stage.style.setProperty('--flower-rotation', `${progress * 360}deg`);
+		const isPlanted = stage.classList.contains('is-planted');
+		const growthProgress = isPlanted && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : isPlanted ? progress : 0;
+		const phase = (start, end) => Math.min(1, Math.max(0, (growthProgress - start) / (end - start)));
+		const budIn = phase(.54, .7);
+		const budOut = phase(.78, .92);
+		stage.style.setProperty('--stem-growth', String(phase(.02, .66)));
+		stage.style.setProperty('--leaf-growth', String(phase(.25, .72)));
+		stage.style.setProperty('--head-growth', String(phase(.55, .84)));
+		stage.style.setProperty('--outer-bloom', String(phase(.68, .9)));
+		stage.style.setProperty('--middle-bloom', String(phase(.76, .95)));
+		stage.style.setProperty('--inner-bloom', String(phase(.83, .99)));
+		stage.style.setProperty('--center-bloom', String(phase(.91, 1)));
+		stage.style.setProperty('--bud-growth', String(budIn * (1 - budOut)));
+		stage.classList.toggle('has-sprouted', isPlanted && growthProgress >= .14);
 	}
 
 	stage.querySelectorAll('[data-project-frame]').forEach((projectFrame, index) => {
@@ -165,7 +213,7 @@ function scrollToChapterStart() {
 	root.style.scrollBehavior = previousBehavior;
 	queueFilmFrame();
 }
-function loadTrack(index, shouldPlay = false) { activeTrack = index; elapsed = 0; const track = tracks[index]; document.querySelector('#trackNumber').textContent = `TRACK ${String(index + 1).padStart(2, '0')} / ${String(tracks.length).padStart(2, '0')}`; document.querySelector('#trackTitle').textContent = track.title; document.querySelector('#trackSubtitle').textContent = track.subtitle; document.querySelector('#panelCode').textContent = track.code; document.querySelector('#panelType').textContent = track.type; contentPanel.classList.toggle('is-film-chapter', index < 7); panelContent.classList.remove('is-switching'); void panelContent.offsetWidth; panelContent.innerHTML = renderTrackContent(track, profile, index); panelContent.classList.add('is-switching'); watchChapterReveals(); queueFilmFrame(); document.querySelectorAll('.track').forEach((button, i) => button.classList.toggle('active', i === index)); paintProgress(); if (shouldPlay) playTrackCue(index); setPlaying(shouldPlay); }
+function loadTrack(index, shouldPlay = false) { activeTrack = index; elapsed = 0; const track = tracks[index]; document.querySelector('#trackNumber').textContent = `TRACK ${String(index + 1).padStart(2, '0')} / ${String(tracks.length).padStart(2, '0')}`; document.querySelector('#trackTitle').textContent = track.title; document.querySelector('#trackSubtitle').textContent = track.subtitle; document.querySelector('#panelCode').textContent = track.code; document.querySelector('#panelType').textContent = track.type; contentPanel.classList.toggle('is-film-chapter', index < 7); panelContent.classList.remove('is-switching'); void panelContent.offsetWidth; panelContent.innerHTML = renderTrackContent(track, profile, index); panelContent.classList.add('is-switching'); watchChapterReveals(); setupContactModel(); queueFilmFrame(); document.querySelectorAll('.track').forEach((button, i) => button.classList.toggle('active', i === index)); paintProgress(); if (shouldPlay) playTrackCue(index); setPlaying(shouldPlay); }
 let lightboxImageIndex = 0;
 let lightboxOpener = null;
 let lightboxGallery = null;
@@ -230,6 +278,18 @@ panelContent.addEventListener('pointermove', event => {
 	const bounds = stage.getBoundingClientRect();
 	stage.style.setProperty('--pointer-x', `${((event.clientX - bounds.left) / bounds.width) * 100}%`);
 	stage.style.setProperty('--pointer-y', `${((event.clientY - bounds.top) / bounds.height) * 100}%`);
+});
+panelContent.addEventListener('click', event => {
+	const button = event.target.closest('.work-seed-button');
+	if (!button) return;
+	const stage = button.closest('.film-stage--work');
+	if (!stage || stage.classList.contains('is-planted')) return;
+	button.disabled = true;
+	stage.classList.add('is-planted');
+	const status = stage.querySelector('.work-seed-status');
+	status.setAttribute('aria-hidden', 'false');
+	status.focus();
+	queueFilmFrame();
 });
 panelContent.addEventListener('click', event => { const button = event.target.closest('.portfolio-thumb'); if (button) openPortfolioImage(Number(button.dataset.image), button); });
 lightboxClose.addEventListener('click', closePortfolioImage);

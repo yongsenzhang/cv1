@@ -11,7 +11,8 @@ const mimeTypes = {
   '.md': 'text/markdown; charset=utf-8',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
-  '.png': 'image/png'
+  '.png': 'image/png',
+  '.glb': 'model/gltf-binary'
 };
 
 const server = http.createServer((request, response) => {
