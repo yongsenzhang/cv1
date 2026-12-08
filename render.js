@@ -455,7 +455,7 @@ function renderFilmChapter(track, profile, index) {
       </div>
       <div class="film-beats" aria-hidden="true">${captions.map((_, frameIndex) => `<span data-beat="${frameIndex}"></span>`).join('')}</div>
     </section>
-    ${renderFilmArchive(track, profile, index)}
+    ${chapterType === 'portfolio' ? '' : renderFilmArchive(track, profile, index)}
   </div>`;
 }
 
