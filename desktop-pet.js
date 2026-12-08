@@ -656,6 +656,14 @@
     /* ------------------------ 悬停提示系统 ------------------------ */
     const HOVER_SEL = 'a[href], button, .track, .portfolio-thumb, input[type="range"], [role="button"]';
 
+    document.addEventListener('click', e => {
+      const button = e.target && e.target.closest ? e.target.closest('.work-seed-button') : null;
+      if (!button) return;
+      const stage = button.closest('.film-stage--work');
+      if (!stage || !stage.classList.contains('is-planted')) return;
+      say('CHAPTER 03 · SEED PLANTED', '向下滑动，看看种子如何继续生长。', 4200);
+    });
+
     function readLabel(el) {
       let t = '';
       if (el.classList && el.classList.contains('track')) {
